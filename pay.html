@@ -7,6 +7,15 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#0f1115">
+<meta name="description" content="Поддержать проект — WebMoney (X/Z/E/T/L), ЮMoney 41001314339971, СБП. QR-коды, кнопка «Скопировать», форма оплаты по карте.">
+<meta property="og:title" content="Поддержать проект — реквизиты для оплаты">
+<meta property="og:description" content="WebMoney · ЮMoney · СБП. QR-коды и кнопка «Скопировать».">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Поддержать проект">
+<meta name="twitter:description" content="Любая сумма помогает развитию.">
+<meta name="twitter:image" content="og-image.png">
 <style>
   :root{
     --bg:#0f1115; --card:#171a21; --card2:#1e222b; --fg:#e9ecf1; --muted:#9aa3b2;
@@ -35,6 +44,12 @@
   .hint{color:var(--muted);font-size:12px;margin:8px 2px 0}
   .open{cursor:pointer;background:transparent;border:1px solid var(--line);color:var(--fg);padding:6px 10px;border-radius:6px;font-size:13px;margin-top:8px}
   .open:hover{border-color:var(--accent);color:var(--accent)}
+  .sum{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--muted)}
+  .sum input{flex:1 1 80px;min-width:70px;background:var(--card2);border:1px solid var(--line);color:var(--fg);padding:6px 8px;border-radius:6px;font:inherit}
+  .sum input:focus{outline:none;border-color:var(--accent)}
+  .preset{cursor:pointer;background:transparent;border:1px solid var(--line);color:var(--fg);padding:4px 10px;border-radius:999px;font-size:12px}
+  .preset:hover{border-color:var(--accent);color:var(--accent)}
+  .preset.on{background:var(--accent);color:#0b0f10;border-color:var(--accent);font-weight:600}
   details{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
   details summary{cursor:pointer;font-weight:600}
   details code{background:var(--card2);padding:2px 6px;border-radius:4px}
@@ -108,7 +123,14 @@
         <p class="name">ЮMoney</p>
         <p class="type">Кошелёк 41001… · оплата с карты / со счёта</p>
         <div class="acc"><code>41001314339971</code><button class="copy" type="button">Скопировать</button></div>
-        <a class="open" href="https://yoomoney.ru/quickpay/confirm?receiver=41001314339971&quickpay-form=donate&paymentType=AC&sum=300&label=donate" target="_blank" rel="noopener">Перевести 300 ₽ →</a>
+        <div class="sum">
+          <label>Сумма, ₽:</label>
+          <input type="number" id="yoo-sum" min="10" max="15000" step="10" value="300">
+          <button class="preset" type="button" data-sum="100">100</button>
+          <button class="preset" type="button" data-sum="300">300</button>
+          <button class="preset" type="button" data-sum="500">500</button>
+        </div>
+        <a class="open" id="yoo-go" href="https://yoomoney.ru/quickpay/confirm?receiver=41001314339971&quickpay-form=donate&paymentType=AC&sum=300&label=donate" target="_blank" rel="noopener">Перевести →</a>
       </div>
     </section>
   </main>
@@ -140,6 +162,25 @@
       setTimeout(()=>{btn.textContent=old;btn.classList.remove('ok')},1500);
     });
   });
+  // Выбор суммы для ЮMoney
+  (function(){
+    const sum = document.getElementById('yoo-sum');
+    const go = document.getElementById('yoo-go');
+    const presets = document.querySelectorAll('.preset');
+    const base = 'https://yoomoney.ru/quickpay/confirm?receiver=41001314339971&quickpay-form=donate&paymentType=AC&label=donate&sum=';
+    function update(){
+      let v = parseInt(sum.value, 10);
+      if (!Number.isFinite(v) || v < 10) v = 10;
+      if (v > 15000) v = 15000;
+      sum.value = v;
+      go.href = base + v;
+      presets.forEach(p=>p.classList.toggle('on', parseInt(p.dataset.sum,10)===v));
+    }
+    sum.addEventListener('input', update);
+    presets.forEach(p=>p.addEventListener('click', ()=>{ sum.value = p.dataset.sum; update(); }));
+    update();
+  })();
+
   // Подсказка для заглушек
   document.querySelectorAll('[data-fill]').forEach(btn=>{
     btn.addEventListener('click', ()=>{
