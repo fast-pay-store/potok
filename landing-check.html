@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Landing Check — 60 пунктов для проверки лендинга</title>
+<meta name="description" content="Бесплатный чек-лист из 60 пунктов для проверки продающей страницы: оффер, доверие, призыв, скорость, мобильная версия, SEO. С итоговой оценкой и подсказками.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0f1115">
+<meta property="og:title" content="Landing Check — 60 пунктов для проверки лендинга">
+<meta property="og:description" content="Проверь свой лендинг за 5 минут: 60 пунктов, итоговый балл, ссылки на исправление.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="og-image.png">
+<style>
+  :root{--bg:#0f1115;--card:#171a21;--card2:#1e222b;--fg:#e9ecf1;--muted:#9aa3b2;--accent:#5eead4;--line:#262b35;--warn:#fbbf24;--bad:#f87171;--good:#34d399}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:24px 16px 56px}
+  header{margin:0 0 18px}
+  h1{margin:0 0 6px;font-size:26px}
+  .sub{color:var(--muted);margin:0;font-size:14px}
+  .progress{position:sticky;top:0;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:10px;z-index:5}
+  .bar{height:8px;background:var(--card2);border-radius:999px;overflow:hidden}
+  .fill{height:100%;background:var(--accent);width:0%;transition:width .2s}
+  .meta{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:13px;color:var(--muted)}
+  .score{font-size:18px;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+  .group{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+  .group h3{margin:0 0 8px;font-size:17px;display:flex;justify-content:space-between;align-items:center}
+  .group .gdesc{color:var(--muted);font-size:13px;margin:0 0 12px}
+  .item{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer;align-items:flex-start}
+  .item:last-child{border-bottom:0}
+  .item:hover{background:rgba(94,234,212,.04);border-radius:6px}
+  .item input{margin-top:4px;width:18px;height:18px;accent-color:var(--accent);flex-shrink:0}
+  .itxt{flex:1;color:var(--fg);font-size:14px}
+  .itxt small{display:block;color:var(--muted);margin-top:2px;font-size:12px}
+  .itxt small a{color:var(--accent)}
+  .done{text-decoration:line-through;color:var(--muted)}
+  .cta{display:inline-block;background:var(--accent);color:#0b0f10;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:600;text-decoration:none;margin-top:6px}
+  @media (max-width:560px){.meta{flex-direction:column;align-items:flex-start;gap:6px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Landing Check</h1>
+    <p class="sub">Проверь свой лендинг за 5 минут. 60 пунктов по 6 группам, итоговый балл и подсказки.</p>
+  </header>
+
+  <div class="progress">
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <div class="meta">
+      <span id="progress">0 / 60</span>
+      <span class="score" id="score">0 / 100</span>
+    </div>
+  </div>
+
+  <div id="groups"></div>
+
+  <div class="group">
+    <h3>Спасибо за проверку</h3>
+    <p class="gdesc">Если чек-лист помог найти дыры — можно сказать «спасибо». Это бесплатный инструмент.</p>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+      <input type="number" id="sum" min="10" max="15000" step="10" value="100" style="width:90px;background:var(--card2);border:1px solid var(--line);color:var(--fg);padding:6px 10px;border-radius:6px;font:inherit">
+      <button class="cta" data-sum="50" type="button" style="cursor:pointer">50</button>
+      <button class="cta" data-sum="100" type="button" style="cursor:pointer">100</button>
+      <button class="cta" data-sum="300" type="button" style="cursor:pointer">300</button>
+      <a class="cta" id="pay" href="#" target="_blank" rel="noopener">Спасибо через ЮMoney →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+// === 60 пунктов по 6 группам (по 10 в каждой) ===
+// Покрывают: оффер, доверие, призыв к действию, скорость/UX, мобильная версия, SEO.
+const GROUPS = [
+  { name: '1. Оффер', desc: 'Что именно продаётся и кому',
+    items: [
+      'Заголовок говорит, что получит посетитель (не «о компании»).',
+      'Подзаголовок раскрывает заголовок одной фразой.',
+      'Есть конкретная выгода в цифрах (экономия, рост, скорость).',
+      'Указана цена или стартовая сумма без скрытых условий.',
+      'Целевая аудитория названа явно («для малого бизнеса», «для родителей»).',
+      'Есть УТП — то, что отличает от конкурентов.',
+      'Есть срок оффера («до конца недели», «пока есть места»).',
+      'Указано, что входит в комплект (deliverables).',
+      'Нет ощущения «продажа ради продажи» — есть польза.',
+      'Есть кнопка/CTA в первом экране без скролла.'
+    ]},
+  { name: '2. Доверие', desc: 'Почему вам можно верить',
+    items: [
+      'Есть отзывы реальных клиентов (с именем/фото).',
+      'Есть логотипы клиентов или партнёров.',
+      'Есть цифры: «X клиентов», «Y лет на рынке».',
+      'Есть ссылка на политику конфиденциальности.',
+      'Есть юридическое лицо или ФИО продавца.',
+      'Есть примеры работ / кейсы с результатом.',
+      'Есть FAQ — ответы на возражения.',
+      'Нет фейковых счётчиков «уже купили 9999 человек» без бэкенда.',
+      'Контакт для связи указан открыто (email, telegram, телефон).',
+      'Все ссылки на соцсети ведут на реальные профили.'
+    ]},
+  { name: '3. Призыв к действию', desc: 'Что делать прямо сейчас',
+    items: [
+      'Главный CTA один — не 5 разных кнопок.',
+      'Текст кнопки конкретный («Получить гайд», не «Подробнее»).',
+      'CTA виден на мобильном без скролла.',
+      'После клика — понятный следующий шаг (не «спасибо» в пустоту).',
+      'Есть повтор CTA ближе к концу страницы.',
+      'Есть мобильный sticky-CTA или кнопка внизу.',
+      'Форма заявки — минимум полей (имя + телефон или email).',
+      'Под формой — короткое «что будет дальше».',
+      'Есть возможность оплаты онлайн (карта, ЮMoney, СБП).',
+      'Есть альтернатива для тех, кто не готов платить (бесплатная версия, демо, чат).'
+    ]},
+  { name: '4. Скорость и UX', desc: 'Открывается быстро, не бесит',
+    items: [
+      'Загрузка LCP < 2.5 сек на 4G (проверить PageSpeed).',
+      'Нет видео, стартующих автоматически со звуком.',
+      'Изображения сжаты (WebP/AVIF) и не больше 200 КБ.',
+      'Шрифты подгружаются display:swap, без FOUT-мигания.',
+      'Нет iframe и сторонних трекеров, блокирующих рендер.',
+      'Контраст текста ≥ 4.5 (проверка Lighthouse).',
+      'Кнопки достаточно крупные для тача (≥ 44×44 px).',
+      'Нет элементов, перекрывающих клик (оверлеи, sticky-баннеры).',
+      'Ошибки в консоли = 0 (проверить DevTools).',
+      '404 и битые ссылки = 0.'
+    ]},
+  { name: '5. Мобильная версия', desc: 'Корректно на телефоне',
+    items: [
+      'Нет горизонтальной прокрутки на 360–414 px.',
+      'Шрифт основного текста ≥ 16 px.',
+      'Кнопки и ссылки не ближе 8 px друг к другу.',
+      'Формы не заставляют зумить.',
+      'Картинки не обрезаются криво.',
+      'Меню навигации открывается по тапу, не по hover.',
+      'CTA заметен в первом экране.',
+      'Нет всплывающих окон, которые нельзя закрыть на мобиле.',
+      'Телефон и email кликабельны (tel:, mailto:).',
+      'Страница читается и без JS (контент доступен).'
+    ]},
+  { name: '6. SEO и аналитика', desc: 'Находят ли вас поисковики',
+    items: [
+      'Title уникальный, ≤ 60 символов, с ключевым словом.',
+      'Meta description есть и ≤ 160 символов.',
+      'H1 на странице один и совпадает с интентом.',
+      'Есть структурированные данные (JSON-LD: Product, FAQ, Article).',
+      'Open Graph и Twitter Card для шеринга.',
+      'Sitemap.xml обновлён и отправлен в Яндекс.Вебмастер и Google.',
+      'Есть canonical URL.',
+      'Аналитика стоит (Яндекс.Метрика или GA4).',
+      'Цели на ключевые действия настроены (клик по CTA, отправка формы).',
+      'Нет noindex на проде (проверить robots.txt).'
+    ]}
+];
+
+const $ = id => document.getElementById(id);
+
+function render(){
+  const root = $('groups');
+  root.innerHTML = '';
+  let done = 0, total = 0;
+  GROUPS.forEach((g, gi) => {
+    const box = document.createElement('div'); box.className = 'group';
+    const h = document.createElement('h3'); h.innerHTML = `${g.name}<span id="g${gi}" style="font-size:13px;color:var(--muted)">0 / ${g.items.length}</span>`;
+    box.appendChild(h);
+    const desc = document.createElement('p'); desc.className = 'gdesc'; desc.textContent = g.desc;
+    box.appendChild(desc);
+    g.items.forEach((txt, ii) => {
+      const id = `g${gi}_${ii}`;
+      const row = document.createElement('label'); row.className = 'item'; row.htmlFor = id;
+      const cb = document.createElement('input'); cb.type = 'checkbox'; cb.id = id;
+      cb.addEventListener('change', update);
+      const span = document.createElement('span'); span.className = 'itxt'; span.textContent = txt;
+      row.appendChild(cb); row.appendChild(span);
+      box.appendChild(row);
+      total++;
+    });
+    root.appendChild(box);
+  });
+  update();
+}
+
+function update(){
+  let done = 0, total = 0;
+  const groups = document.querySelectorAll('.group');
+  GROUPS.forEach((g, gi) => {
+    let gd = 0;
+    g.items.forEach((_, ii) => {
+      total++;
+      const c = document.getElementById(`g${gi}_${ii}`);
+      if (c.checked){ done++; gd++; c.parentElement.querySelector('.itxt').classList.add('done'); }
+      else c.parentElement.querySelector('.itxt').classList.remove('done');
+    });
+    const gh = document.getElementById(`g${gi}`);
+    if (gh) gh.textContent = `${gd} / ${g.items.length}`;
+  });
+  const pct = total ? (done / total * 100) : 0;
+  $('fill').style.width = pct + '%';
+  $('progress').textContent = `${done} / ${total}`;
+  // Балл: каждый пункт ≈ 100/60 = 1.67, но группы разной важности. Для простоты — линейно.
+  const score = Math.round(done / 60 * 100);
+  const s = $('score');
+  s.textContent = score + ' / 100';
+  if (score < 30) s.style.color = 'var(--bad)';
+  else if (score < 60) s.style.color = 'var(--warn)';
+  else s.style.color = 'var(--accent)';
+}
+render();
+
+// Сохраняем прогресс в localStorage
+const SAVE_KEY = 'lc_progress_v1';
+try{
+  const saved = JSON.parse(localStorage.getItem(SAVE_KEY) || '{}');
+  for (const k in saved) {
+    const el = document.getElementById(k);
+    if (el && saved[k]) el.checked = true;
+  }
+}catch(_){}
+document.addEventListener('change', e => {
+  if (e.target && e.target.type === 'checkbox' && /^g\d+_\d+$/.test(e.target.id)){
+    const all = {};
+    document.querySelectorAll('.item input[type=checkbox]').forEach(c => all[c.id] = c.checked);
+    try{ localStorage.setItem(SAVE_KEY, JSON.stringify(all)); }catch(_){}
+  }
+});
+update();
+
+// ЮMoney
+(function(){
+  const sum = $('sum'), pay = $('pay'), btns = document.querySelectorAll('[data-sum]');
+  const base = 'https://yoomoney.ru/quickpay/confirm?receiver=41001314339971&quickpay-form=donate&paymentType=AC&label=landing-check&sum=';
+  function u(){
+    let v = parseInt(sum.value, 10);
+    if (!Number.isFinite(v) || v < 10) v = 10; if (v > 15000) v = 15000;
+    sum.value = v; pay.href = base + v;
+  }
+  sum.addEventListener('input', u);
+  btns.forEach(b => b.addEventListener('click', () => { sum.value = b.dataset.sum; u(); }));
+  u();
+})();
+</script>
+</body>
+</html>

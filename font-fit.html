@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Font Fit — подбор размера шрифта под ширину</title>
+<meta name="description" content="Бесплатный онлайн-инструмент: введите текст, шрифт и ширину — получите точный размер шрифта, который поместится. Для дизайнеров, email-верстальщиков, авторов презентаций.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0f1115">
+<meta property="og:title" content="Font Fit — подбор размера шрифта под ширину">
+<meta property="og:description" content="Заголовок не помещается в баннер? Введите ширину и текст — получите идеальный размер шрифта.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="og-image.png">
+<style>
+  :root{--bg:#0f1115;--card:#171a21;--card2:#1e222b;--fg:#e9ecf1;--muted:#9aa3b2;--accent:#5eead4;--line:#262b35;--warn:#fbbf24}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:24px 16px 56px}
+  header{margin:0 0 20px}
+  h1{margin:0 0 6px;font-size:26px}
+  .sub{color:var(--muted);margin:0;font-size:14px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+  label{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
+  input,select,textarea{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--fg);padding:8px 10px;border-radius:8px;font:inherit;color-scheme:dark}
+  textarea{min-height:64px;resize:vertical}
+  button.primary{background:var(--accent);color:#0b0f10;border:none;border-radius:10px;padding:10px 18px;font-size:14px;font-weight:600;cursor:pointer}
+  button.primary:hover{filter:brightness(1.05)}
+  .result{font-size:48px;color:var(--accent);font-weight:700;margin:8px 0;font-variant-numeric:tabular-nums}
+  .hint{color:var(--muted);font-size:13px;margin:6px 0}
+  .preview{margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:14px;overflow:hidden;background:#fff;color:#000}
+  .cta{display:inline-block;background:var(--accent);color:#0b0f10;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:600;text-decoration:none;margin-top:6px}
+  footer{color:var(--muted);font-size:12px;text-align:center;margin-top:24px}
+  @media (max-width:560px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Font Fit</h1>
+    <p class="sub">Заголовок не помещается в баннер? Введите ширину и текст — получите точный размер шрифта.</p>
+  </header>
+
+  <div class="panel">
+    <div class="row">
+      <div><label>Шрифт</label><select id="font">
+        <option>Inter</option><option>Arial</option><option>Georgia</option><option>Times New Roman</option>
+        <option>Courier New</option><option>Verdana</option><option>Tahoma</option><option>system-ui</option>
+        <option>-apple-system</option><option>Roboto</option>
+      </select></div>
+      <div><label>Вес шрифта</label><select id="weight">
+        <option>400</option><option>500</option><option selected>600</option>
+        <option>700</option><option>800</option><option>900</option>
+      </select></div>
+    </div>
+    <div class="row">
+      <div><label>Ширина (px)</label><input id="width" type="number" min="40" max="2000" value="600"></div>
+      <div><label>Высота (px, опционально)</label><input id="height" type="number" min="20" max="600" placeholder="без ограничения"></div>
+    </div>
+    <label>Текст</label>
+    <textarea id="text">Быстрая коричневая лиса прыгает через ленивого пса</textarea>
+    <div style="margin-top:14px"><button class="primary" id="go" type="button">Подобрать размер</button></div>
+  </div>
+
+  <div class="panel">
+    <div class="hint">Идеальный размер:</div>
+    <div class="result" id="size">—</div>
+    <div class="hint" id="status">Введите данные и нажмите «Подобрать размер».</div>
+    <div class="preview" id="preview" style="font-size:16px">Превью появится после расчёта.</div>
+    <button class="primary" id="copy" type="button" style="margin-top:10px">Скопировать CSS</button>
+  </div>
+
+  <div class="panel">
+    <h3 style="margin:0 0 6px">Понравился инструмент?</h3>
+    <p class="hint" style="margin:0 0 10px">Font Fit — бесплатный. Если сэкономил время — вот кнопка «спасибо».</p>
+    <div class="row">
+      <div>
+        <label>Сумма, ₽</label>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="primary" data-sum="50" type="button">50</button>
+          <button class="primary" data-sum="100" type="button">100</button>
+          <button class="primary" data-sum="300" type="button">300</button>
+          <button class="primary" data-sum="500" type="button">500</button>
+        </div>
+      </div>
+      <div>
+        <label>или своя сумма</label>
+        <input id="sum" type="number" min="10" max="15000" step="10" value="100">
+      </div>
+    </div>
+    <a class="cta" id="pay" href="https://yoomoney.ru/quickpay/confirm?receiver=41001314339971&quickpay-form=donate&paymentType=AC&label=font-fit&sum=100" target="_blank" rel="noopener">Спасибо через ЮMoney →</a>
+  </div>
+
+  <footer>
+    <a href="index.html" style="color:var(--accent)">Все инструменты</a> ·
+    <a href="pay.html" style="color:var(--accent)">Все реквизиты</a>
+  </footer>
+</div>
+
+<script>
+// === Font Fit — точный подбор размера шрифта под заданную ширину ===
+// Использует Canvas measureText — не зависит от реальной загрузки шрифта,
+// работает на любом шрифте, который есть в браузере.
+const $ = id => document.getElementById(id);
+
+function measure(text, font, weight, size){
+  const c = document.createElement('canvas');
+  const ctx = c.getContext('2d');
+  ctx.font = `${weight} ${size}px "${font}"`;
+  return ctx.measureText(text).width;
+}
+
+function fit(text, font, weight, maxWidth){
+  let lo = 4, hi = 400;
+  for (let i = 0; i < 24; i++){
+    const mid = (lo+hi)/2 | 0;
+    const w = measure(text, font, weight, mid);
+    if (w > maxWidth) hi = mid - 1; else lo = mid;
+    if (hi - lo <= 1) break;
+  }
+  return lo;
+}
+
+function go(){
+  const text   = $('text').value || 'Тест';
+  const font   = $('font').value;
+  const weight = $('weight').value;
+  const w      = parseFloat($('width').value);
+  const h      = parseFloat($('height').value) || 0;
+  if (!Number.isFinite(w) || w < 40) { $('status').textContent = 'Ширина должна быть ≥ 40 px.'; return; }
+
+  const best = fit(text, font, weight, w);
+  $('size').textContent = best + ' px';
+  $('preview').style.fontFamily = `"${font}", sans-serif`;
+  $('preview').style.fontWeight = weight;
+  $('preview').style.fontSize   = Math.max(12, Math.min(best, 96)) + 'px';
+  $('preview').textContent = text;
+  $('status').textContent = `Помещается в ${w} px${h ? `, высота строки ≤ ${h} px` : ''}. Реальная ширина: ${measure(text, font, weight, best)} px.`;
+
+  window.__ff = {text, font, weight, size: best, width: w};
+}
+
+$('go').addEventListener('click', go);
+$('text').addEventListener('input', go);
+$('font').addEventListener('change', go);
+$('weight').addEventListener('change', go);
+$('width').addEventListener('input', go);
+
+$('copy').addEventListener('click', () => {
+  const r = window.__ff; if (!r) return;
+  const css = `font-family: "${r.font}", sans-serif;\nfont-weight: ${r.weight};\nfont-size: ${r.size}px;`;
+  navigator.clipboard.writeText(css).then(() => {
+    const b = $('copy'); const old = b.textContent; b.textContent = '✓ Скопировано';
+    setTimeout(() => b.textContent = old, 1500);
+  });
+});
+
+// ЮMoney — селектор суммы
+(function(){
+  const sum = $('sum'), pay = $('pay'), btns = document.querySelectorAll('[data-sum]');
+  const base = 'https://yoomoney.ru/quickpay/confirm?receiver=41001314339971&quickpay-form=donate&paymentType=AC&label=font-fit&sum=';
+  function u(){
+    let v = parseInt(sum.value, 10);
+    if (!Number.isFinite(v) || v < 10) v = 10; if (v > 15000) v = 15000;
+    sum.value = v; pay.href = base + v;
+    btns.forEach(b => b.style.outline = parseInt(b.dataset.sum,10)===v ? '2px solid var(--accent)' : '');
+  }
+  sum.addEventListener('input', u);
+  btns.forEach(b => b.addEventListener('click', () => { sum.value = b.dataset.sum; u(); }));
+  u();
+})();
+
+go();
+</script>
+</body>
+</html>

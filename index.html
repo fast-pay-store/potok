@@ -3,61 +3,94 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Поддержать проект</title>
+<title>Мини-инструменты и лендинги — каталог</title>
+<meta name="description" content="Бесплатные мини-инструменты и лендинги для дизайнеров, разработчиков, маркетологов. Можно сказать «спасибо» через ЮMoney.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#0f1115">
-<script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');</script>
-<meta name="description" content="Страница приёма оплаты: WebMoney, Сбербанк, ЮMoney, СБП.">
-<meta property="og:title" content="Поддержать проект — WebMoney · ЮMoney · СБП">
-<meta property="og:description" content="Любая сумма помогает развитию. QR-коды, кнопка «Скопировать», форма оплаты по карте.">
+<meta name="description" content="Бесплатные мини-инструменты и лендинги для дизайнеров, разработчиков, маркетологов. Можно сказать «спасибо» через ЮMoney.">
+<meta property="og:title" content="Мини-инструменты и лендинги — каталог">
+<meta property="og:description" content="Бесплатные инструменты, можно сказать «спасибо» через ЮMoney.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Поддержать проект">
-<meta name="twitter:description" content="Любая сумма помогает развитию.">
 <meta name="twitter:image" content="og-image.png">
 <style>
-  :root{--bg:#0f1115;--card:#171a21;--line:#262b35;--fg:#e9ecf1;--muted:#9aa3b2;--accent:#5eead4}
+  :root{--bg:#0f1115;--card:#171a21;--card2:#1e222b;--fg:#e9ecf1;--muted:#9aa3b2;--accent:#5eead4;--line:#262b35}
   *{box-sizing:border-box}
-  html,body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.4 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
-  .bar{display:flex;justify-content:center;padding:10px 8px;background:var(--bg);position:sticky;top:0;z-index:2}
-  .seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px;font-size:13px}
-  .seg button{background:transparent;border:0;color:var(--fg);padding:6px 14px;border-radius:999px;cursor:pointer}
-  .seg button.on{background:var(--accent);color:#0b0f10;font-weight:600}
-  iframe{display:block;width:100%;height:calc(100vh - 56px);border:0;background:var(--bg)}
+  html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:24px 16px 56px}
+  header{margin:0 0 18px;text-align:center}
+  h1{margin:0 0 6px;font-size:28px}
+  .sub{color:var(--muted);margin:0;font-size:14px}
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--fg);transition:border-color .15s,transform .15s}
+  .card:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .icon{font-size:28px;line-height:1}
+  .name{font-weight:600;margin:0;font-size:16px}
+  .desc{margin:0;color:var(--muted);font-size:13px}
+  .tag{display:inline-block;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:2px 8px;font-size:11px;color:var(--accent);margin-top:auto;align-self:flex-start}
+  .pay-cta{display:inline-block;background:var(--accent);color:#0b0f10;border-radius:10px;padding:10px 18px;font-size:14px;font-weight:600;text-decoration:none;margin-top:18px}
+  .pay-cta:hover{filter:brightness(1.05)}
+  footer{color:var(--muted);font-size:12px;text-align:center;margin-top:36px}
+  .links{display:flex;gap:14px;justify-content:center;margin-top:14px;font-size:13px}
+  .links a{color:var(--accent);text-decoration:none}
+  .links a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
-<div class="bar">
-  <div class="seg" role="tablist" aria-label="Вариант страницы">
-    <button id="tab-full" class="on" type="button">Полная с QR</button>
-    <button id="tab-card" type="button">Визитка</button>
-    <button id="tab-bot" type="button">Бот DC</button>
-  </div>
-</div>
-<iframe id="frame" src="pay.html" title="Страница оплаты"></iframe>
+<div class="wrap">
+  <header>
+    <h1>Мини-инструменты и лендинги</h1>
+    <p class="sub">Бесплатные штуки, которые можно использовать прямо в браузере. Если что-то сэкономило время — кнопка «Спасибо» в каждом инструменте.</p>
+  </header>
 
-<script>
-  const frame = document.getElementById('frame');
-  const tabFull = document.getElementById('tab-full');
-  const tabCard = document.getElementById('tab-card');
-  const tabBot = document.getElementById('tab-bot');
-  const sources = {full:'pay.html', card:'card.html', bot:'bot-dc.html'};
-  function show(which){
-    tabFull.classList.toggle('on', which==='full');
-    tabCard.classList.toggle('on', which==='card');
-    tabBot.classList.toggle('on', which==='bot');
-    frame.src = sources[which] || 'pay.html';
-    try{ localStorage.setItem('pay-view', which); }catch(_){}
-  }
-  tabFull.addEventListener('click', ()=>show('full'));
-  tabCard.addEventListener('click', ()=>show('card'));
-  tabBot.addEventListener('click', ()=>show('bot'));
-  let preferred = null;
-  try{ preferred = localStorage.getItem('pay-view'); }catch(_){}
-  const isMobile = matchMedia('(max-width:720px)').matches;
-  show(preferred || (isMobile ? 'card' : 'full'));
-</script>
+  <main class="grid">
+    <a class="card" href="font-fit.html">
+      <div class="icon">📐</div>
+      <p class="name">Font Fit</p>
+      <p class="desc">Подбор размера шрифта под заданную ширину. Canvas measureText, точно до пикселя.</p>
+      <span class="tag">дизайн · текст</span>
+    </a>
+    <a class="card" href="css-vars.html">
+      <div class="icon">🎨</div>
+      <p class="name">CSS Vars Generator</p>
+      <p class="desc">5 цветов, 4 размера, 3 отступа → готовый блок <code>:root { --… }</code>.</p>
+      <span class="tag">вёрстка · токены</span>
+    </a>
+    <a class="card" href="prompt-portrait.html">
+      <div class="icon">🖼️</div>
+      <p class="name">Portrait Prompt Constructor</p>
+      <p class="desc">Структурированный промпт для портрета в MJ/SD/DALL-E за 10 секунд.</p>
+      <span class="tag">нейросети · промпты</span>
+    </a>
+    <a class="card" href="landing-check.html">
+      <div class="icon">✅</div>
+      <p class="name">Landing Check</p>
+      <p class="desc">60 пунктов для проверки лендинга: оффер, доверие, CTA, скорость, мобильная, SEO.</p>
+      <span class="tag">маркетинг · чек-лист</span>
+    </a>
+    <a class="card" href="bot-dc.html">
+      <div class="icon">🤖</div>
+      <p class="name">KrashBot для Dungeon Crusher</p>
+      <p class="desc">Автокликер 1280×720 — найм героев, прохождение раундов, открытие паков.</p>
+      <span class="tag">игра · бот</span>
+    </a>
+  </main>
+
+  <p style="text-align:center;margin-top:18px"><a class="pay-cta" href="pay.html">Все реквизиты для поддержки →</a></p>
+  <p style="text-align:center;margin:0"><a class="pay-cta" style="background:transparent;border:1px solid var(--accent);color:var(--accent)" href="card.html">Визитка для соцсетей →</a></p>
+
+  <div class="links">
+    <a href="pay.html">Реквизиты</a>
+    <a href="card.html">Визитка</a>
+    <a href="bot-dc.html">Бот DC</a>
+  </div>
+
+  <footer>
+    Хостинг — GitHub Pages. Оплата — ЮMoney 41001314339971 / WebMoney.
+    <br>Источники: создано с нуля.
+  </footer>
+</div>
 </body>
 </html>

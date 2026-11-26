@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSS Vars Generator — токены дизайна в :root</title>
+<meta name="description" content="Бесплатный генератор CSS-переменных: задайте 5 цветов, 4 размера, 3 отступа и получите готовый :root { --... } блок для вашего проекта.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0f1115">
+<meta property="og:title" content="CSS Vars Generator">
+<meta property="og:description" content="Дизайн-токены из визуального ввода → готовый CSS.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="og-image.png">
+<style>
+  :root{--bg:#0f1115;--card:#171a21;--card2:#1e222b;--fg:#e9ecf1;--muted:#9aa3b2;--accent:#5eead4;--line:#262b35}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:24px 16px 56px}
+  header{margin:0 0 18px}
+  h1{margin:0 0 6px;font-size:26px}
+  .sub{color:var(--muted);margin:0;font-size:14px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+  h3{margin:0 0 10px;font-size:16px}
+  .color{display:flex;align-items:center;gap:10px;margin:6px 0}
+  .color input[type=color]{width:46px;height:36px;border:1px solid var(--line);border-radius:6px;background:transparent;padding:0;cursor:pointer}
+  .color input[type=text]{flex:1;background:var(--card2);border:1px solid var(--line);color:var(--fg);padding:6px 10px;border-radius:6px;font:inherit;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+  .scale{display:grid;grid-template-columns:60px 1fr 70px 70px;gap:8px;align-items:center;margin:6px 0}
+  .scale input[type=range]{width:100%}
+  .scale input[type=number]{background:var(--card2);border:1px solid var(--line);color:var(--fg);padding:6px;border-radius:6px;font:inherit}
+  label{color:var(--muted);font-size:12px}
+  pre{margin:0;background:#0b0f10;border:1px solid var(--line);border-radius:8px;padding:14px;color:var(--fg);overflow:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:340px}
+  button.primary{background:var(--accent);color:#0b0f10;border:none;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;margin-top:10px}
+  button.primary:hover{filter:brightness(1.05)}
+  .preview{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
+  .swatch{padding:14px;border-radius:8px;font-size:13px;color:#000;text-align:center;background:var(--card2);border:1px solid var(--line)}
+  .cta{display:inline-block;background:var(--accent);color:#0b0f10;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:600;text-decoration:none;margin-top:6px}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}.scale{grid-template-columns:50px 1fr 60px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>CSS Vars Generator</h1>
+    <p class="sub">Задайте токены дизайна визуально — получите готовый блок <code>:root { --... }</code>.</p>
+  </header>
+
+  <div class="grid">
+    <div class="panel">
+      <h3>Цвета</h3>
+      <div id="colors">
+        <div class="color" data-key="primary">  <input type="color" value="#5eead4"> <input type="text" value="#5eead4"> <label>primary</label></div>
+        <div class="color" data-key="secondary"><input type="color" value="#a78bfa"> <input type="text" value="#a78bfa"> <label>secondary</label></div>
+        <div class="color" data-key="success">  <input type="color" value="#34d399"> <input type="text" value="#34d399"> <label>success</label></div>
+        <div class="color" data-key="danger">   <input type="color" value="#f87171"> <input type="text" value="#f87171"> <label>danger</label></div>
+        <div class="color" data-key="neutral">  <input type="color" value="#9aa3b2"> <input type="text" value="#9aa3b2"> <label>neutral</label></div>
+      </div>
+
+      <h3 style="margin-top:16px">Шкала размеров (px)</h3>
+      <div class="scale"><label>xs</label><input type="range" min="10" max="20" value="12"><input type="number" value="12"></div>
+      <div class="scale"><label>sm</label><input type="range" min="12" max="20" value="14"><input type="number" value="14"></div>
+      <div class="scale"><label>md</label><input type="range" min="14" max="24" value="16"><input type="number" value="16"></div>
+      <div class="scale"><label>lg</label><input type="range" min="18" max="36" value="22"><input type="number" value="22"></div>
+
+      <h3 style="margin-top:16px">Отступы (px)</h3>
+      <div class="scale"><label>1</label><input type="range" min="2" max="16" value="4"><input type="number" value="4"></div>
+      <div class="scale"><label>2</label><input type="range" min="4" max="24" value="8"><input type="number" value="8"></div>
+      <div class="scale"><label>3</label><input type="range" min="8" max="48" value="16"><input type="number" value="16"></div>
+    </div>
+
+    <div class="panel">
+      <h3>Готовый CSS</h3>
+      <pre id="out"></pre>
+      <button class="primary" id="copy" type="button">Скопировать в буфер</button>
+
+      <h3 style="margin-top:18px">Превью</h3>
+      <div class="preview" id="preview"></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Понравился инструмент?</h3>
+    <p class="sub" style="margin:0 0 8px">Бесплатный, без регистрации. Если сэкономил время — можно сказать «спасибо».</p>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+      <input type="number" id="sum" min="10" max="15000" step="10" value="100" style="width:90px;background:var(--card2);border:1px solid var(--line);color:var(--fg);padding:6px 10px;border-radius:6px;font:inherit">
+      <button class="primary" data-sum="50" type="button">50</button>
+      <button class="primary" data-sum="100" type="button">100</button>
+      <button class="primary" data-sum="300" type="button">300</button>
+      <a class="cta" id="pay" href="#" target="_blank" rel="noopener">Спасибо через ЮMoney →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function readColors(){
+  const o = {};
+  document.querySelectorAll('#colors .color').forEach(row => {
+    const k = row.dataset.key;
+    o[k] = row.querySelector('input[type=text]').value.trim();
+  });
+  return o;
+}
+function readScales(sel){
+  const out = {};
+  document.querySelectorAll(sel).forEach((row, i) => {
+    const lbl = row.querySelector('label').textContent;
+    out[lbl] = parseInt(row.querySelector('input[type=number]').value, 10) || 0;
+  });
+  return out;
+}
+function bindColor(){
+  document.querySelectorAll('#colors .color').forEach(row => {
+    const c = row.querySelector('input[type=color]');
+    const t = row.querySelector('input[type=text]');
+    c.addEventListener('input', () => { t.value = c.value; render(); });
+    t.addEventListener('input', () => { if(/^#[0-9a-f]{6}$/i.test(t.value)) c.value = t.value; render(); });
+  });
+}
+function bindScale(){
+  document.querySelectorAll('.scale').forEach(row => {
+    const r = row.querySelector('input[type=range]');
+    const n = row.querySelector('input[type=number]');
+    r.addEventListener('input', () => { n.value = r.value; render(); });
+    n.addEventListener('input', () => { r.value = n.value; render(); });
+  });
+}
+function render(){
+  const c = readColors(), s = readScales('h3:nth-of-type(2) + .scale, .scale:has(label)'), sp = readScales('h3:nth-of-type(3) + .scale, .scale:has(label)');
+  // Простой сбор: первые 5 scale — размеры (xs/sm/md/lg), вторые 3 — отступы (1/2/3)
+  const sizes = {};
+  document.querySelectorAll('h3:nth-of-type(2) ~ .scale').forEach((row, i) => {
+    // ниже упрощённо: перебираем все scale и берём по позиции
+  });
+  // Соберём scale через DOM-порядок
+  const allScales = document.querySelectorAll('.scale');
+  const sizesArr = ['xs','sm','md','lg'];
+  const spacesArr = ['1','2','3'];
+  let lines = [':root {'];
+  for (const k of ['primary','secondary','success','danger','neutral']){
+    lines.push(`  --color-${k}: ${c[k]};`);
+  }
+  allScales.forEach((row, i) => {
+    const lbl = row.querySelector('label').textContent;
+    const v = parseInt(row.querySelector('input[type=number]').value, 10) || 0;
+    if (i < 4) lines.push(`  --size-${lbl}: ${v}px;`);
+    else       lines.push(`  --space-${lbl}: ${v}px;`);
+  });
+  lines.push('}');
+  $('out').textContent = lines.join('\n');
+
+  // Превью
+  const preview = $('preview');
+  preview.innerHTML = '';
+  for (const k of ['primary','secondary','success','danger','neutral']){
+    const d = document.createElement('div');
+    d.className = 'swatch';
+    d.style.background = c[k];
+    d.style.color = '#000';
+    d.textContent = k;
+    preview.appendChild(d);
+  }
+  window.__cv = lines.join('\n');
+}
+
+bindColor(); bindScale(); render();
+
+$('copy').addEventListener('click', () => {
+  if (!window.__cv) return;
+  navigator.clipboard.writeText(window.__cv).then(() => {
+    const b = $('copy'); const old = b.textContent; b.textContent = '✓ Скопировано';
+    setTimeout(() => b.textContent = old, 1500);
+  });
+});
+
+// ЮMoney
+(function(){
+  const sum = $('sum'), pay = $('pay'), btns = document.querySelectorAll('[data-sum]');
+  const base = 'https://yoomoney.ru/quickpay/confirm?receiver=41001314339971&quickpay-form=donate&paymentType=AC&label=css-vars&sum=';
+  function u(){
+    let v = parseInt(sum.value, 10);
+    if (!Number.isFinite(v) || v < 10) v = 10; if (v > 15000) v = 15000;
+    sum.value = v; pay.href = base + v;
+  }
+  sum.addEventListener('input', u);
+  btns.forEach(b => b.addEventListener('click', () => { sum.value = b.dataset.sum; u(); }));
+  u();
+})();
+</script>
+</body>
+</html>

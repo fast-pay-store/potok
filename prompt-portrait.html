@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portrait Prompt Constructor — генератор промптов для портретов</title>
+<meta name="description" content="Бесплатный конструктор структурированных промптов для Midjourney, Stable Diffusion, DALL-E. Анатомия лица, свет, объектив, стиль — собирается в один клик.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0f1115">
+<meta property="og:title" content="Portrait Prompt Constructor">
+<meta property="og:description" content="Структурированный промпт для портрета за 10 секунд.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="og-image.png">
+<style>
+  :root{--bg:#0f1115;--card:#171a21;--card2:#1e222b;--fg:#e9ecf1;--muted:#9aa3b2;--accent:#5eead4;--line:#262b35}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:24px 16px 56px}
+  header{margin:0 0 18px}
+  h1{margin:0 0 6px;font-size:26px}
+  .sub{color:var(--muted);margin:0;font-size:14px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+  label{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
+  select,input[type=text],input[type=number],textarea{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--fg);padding:8px 10px;border-radius:8px;font:inherit;color-scheme:dark}
+  textarea{min-height:120px;resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.5}
+  button.primary{background:var(--accent);color:#0b0f10;border:none;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer}
+  .btn-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+  .chip{cursor:pointer;background:var(--card2);border:1px solid var(--line);color:var(--fg);padding:4px 10px;border-radius:999px;font-size:12px}
+  .chip.on{background:var(--accent);color:#0b0f10;border-color:var(--accent);font-weight:600}
+  pre{margin:0;background:#0b0f10;border:1px solid var(--line);border-radius:8px;padding:14px;color:var(--fg);overflow:auto;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap}
+  .cta{display:inline-block;background:var(--accent);color:#0b0f10;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:600;text-decoration:none;margin-top:6px}
+  @media (max-width:560px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Portrait Prompt Constructor</h1>
+    <p class="sub">Структурированный промпт для портрета в Midjourney / SD / DALL-E — за 10 секунд.</p>
+  </header>
+
+  <div class="panel">
+    <div class="row">
+      <div>
+        <label>Субъект</label>
+        <input type="text" id="subject" value="young woman">
+      </div>
+      <div>
+        <label>Национальность / тип лица</label>
+        <select id="ethnicity">
+          <option value="">не указано</option>
+          <option>european</option><option>asian</option><option>african</option>
+          <option>hispanic</option><option>middle-eastern</option><option>scandinavian</option>
+          <option>mediterranean</option><option>south-asian</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>Возраст</label>
+        <input type="number" id="age" min="1" max="120" value="28">
+      </div>
+      <div>
+        <label>Пол</label>
+        <select id="gender"><option>female</option><option>male</option><option>non-binary</option></select>
+      </div>
+    </div>
+
+    <label>Выражение лица</label>
+    <div class="chips" id="mood">
+      <span class="chip" data-v="soft smile">soft smile</span>
+      <span class="chip" data-v="confident">confident</span>
+      <span class="chip" data-v="thoughtful">thoughtful</span>
+      <span class="chip" data-v="intense gaze">intense gaze</span>
+      <span class="chip" data-v="joyful">joyful</span>
+      <span class="chip" data-v="mysterious">mysterious</span>
+      <span class="chip" data-v="neutral">neutral</span>
+      <span class="chip" data-v="candid">candid</span>
+    </div>
+
+    <div class="row">
+      <div>
+        <label>Свет</label>
+        <select id="light">
+          <option>natural daylight</option>
+          <option>golden hour</option>
+          <option>blue hour</option>
+          <option>Rembrandt lighting</option>
+          <option>butterfly lighting</option>
+          <option>rim lighting</option>
+          <option>soft window light</option>
+          <option>hard direct flash</option>
+          <option>overcast diffused</option>
+          <option>neon city night</option>
+        </select>
+      </div>
+      <div>
+        <label>Объектив / камера</label>
+        <select id="lens">
+          <option>85mm f/1.4</option>
+          <option>50mm f/1.8</option>
+          <option>35mm f/2</option>
+          <option>135mm f/2</option>
+          <option>24mm wide</option>
+          <option>macro 100mm</option>
+          <option>cinematic 50mm anamorphic</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label>Стиль</label>
+        <select id="style">
+          <option>photorealistic</option>
+          <option>editorial portrait</option>
+          <option>fashion magazine</option>
+          <option>cinematic film still</option>
+          <option>documentary photojournalism</option>
+          <option>analog film Kodak Portra 400</option>
+          <option>black and white film noir</option>
+          <option>watercolor illustration</option>
+          <option>oil painting classical</option>
+          <option>3D render Octane</option>
+          <option>anime cel-shaded</option>
+        </select>
+      </div>
+      <div>
+        <label>Соотношение сторон (--ar)</label>
+        <select id="ar">
+          <option>2:3</option><option>3:2</option><option>1:1</option>
+          <option>4:5</option><option>16:9</option><option>9:16</option>
+        </select>
+      </div>
+    </div>
+
+    <label>Свой текст (опционально)</label>
+    <input type="text" id="extra" placeholder="например: красное платье, в руках книга">
+  </div>
+
+  <div class="panel">
+    <label>Готовый промпт</label>
+    <pre id="out"></pre>
+    <div class="btn-row">
+      <button class="primary" id="copy" type="button">Скопировать</button>
+      <button class="primary" id="copyMj" type="button">Только MJ (с --ar)</button>
+      <button class="primary" id="copySd" type="button">Только SD (с весами)</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3 style="margin:0 0 6px">Понравился инструмент?</h3>
+    <p class="sub" style="margin:0 0 8px">Бесплатный, без регистрации. Если сэкономил время — можно сказать «спасибо».</p>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+      <input type="number" id="sum" min="10" max="15000" step="10" value="100" style="width:90px;background:var(--card2);border:1px solid var(--line);color:var(--fg);padding:6px 10px;border-radius:6px;font:inherit">
+      <button class="primary" data-sum="50" type="button">50</button>
+      <button class="primary" data-sum="100" type="button">100</button>
+      <button class="primary" data-sum="300" type="button">300</button>
+      <a class="cta" id="pay" href="#" target="_blank" rel="noopener">Спасибо через ЮMoney →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const moodChips = document.querySelectorAll('#mood .chip');
+moodChips.forEach(c => c.addEventListener('click', () => { c.classList.toggle('on'); render(); }));
+
+function activeMoods(){
+  return Array.from(document.querySelectorAll('#mood .chip.on')).map(c => c.dataset.v);
+}
+
+function build(){
+  const subject = $('subject').value.trim() || 'portrait';
+  const eth = $('ethnicity').value;
+  const age = $('age').value;
+  const gender = $('gender').value;
+  const moods = activeMoods();
+  const light = $('light').value;
+  const lens = $('lens').value;
+  const style = $('style').value;
+  const ar = $('ar').value;
+  const extra = $('extra').value.trim();
+
+  const parts = [
+    `portrait of a ${age}-year-old ${gender}`,
+    eth && `${eth}`,
+    subject,
+    moods.length && moods.join(', '),
+    `${light}`,
+    `${lens}`,
+    `${style}`,
+    extra
+  ].filter(Boolean);
+  return { plain: parts.join(', '), mj: parts.join(', ') + ` --ar ${ar} --style raw --s 250`,
+           sd: parts.join(', ') + ' (photorealistic:1.4), (sharp focus:1.2), detailed skin texture, 8k uhd' };
+}
+
+function render(){
+  const {plain, mj, sd} = build();
+  $('out').textContent = plain + '\n\n--- MJ ---\n' + mj + '\n\n--- SD ---\n' + sd;
+  window.__p = {plain, mj, sd};
+}
+['subject','ethnicity','age','gender','light','lens','style','ar','extra'].forEach(id => $(id).addEventListener('input', render));
+render();
+
+function copyText(t, btn){
+  navigator.clipboard.writeText(t).then(() => {
+    const old = btn.textContent; btn.textContent = '✓';
+    setTimeout(() => btn.textContent = old, 1200);
+  });
+}
+$('copy').addEventListener('click', () => copyText(window.__p.plain, $('copy')));
+$('copyMj').addEventListener('click', () => copyText(window.__p.mj, $('copyMj')));
+$('copySd').addEventListener('click', () => copyText(window.__p.sd, $('copySd')));
+
+(function(){
+  const sum = $('sum'), pay = $('pay'), btns = document.querySelectorAll('[data-sum]');
+  const base = 'https://yoomoney.ru/quickpay/confirm?receiver=41001314339971&quickpay-form=donate&paymentType=AC&label=prompt-portrait&sum=';
+  function u(){
+    let v = parseInt(sum.value, 10);
+    if (!Number.isFinite(v) || v < 10) v = 10; if (v > 15000) v = 15000;
+    sum.value = v; pay.href = base + v;
+  }
+  sum.addEventListener('input', u);
+  btns.forEach(b => b.addEventListener('click', () => { sum.value = b.dataset.sum; u(); }));
+  u();
+})();
+</script>
+</body>
+</html>
