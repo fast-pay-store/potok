@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Поддержать проект — визитка</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0f1115">
+<style>
+  :root{--bg:#0f1115;--card:#171a21;--line:#262b35;--fg:#e9ecf1;--muted:#9aa3b2;--accent:#5eead4}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:520px;margin:0 auto;padding:32px 16px 48px}
+  .hero{text-align:center;margin:0 0 20px}
+  .hero h1{margin:0 0 4px;font-size:22px}
+  .hero p{margin:0;color:var(--muted);font-size:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:0}
+  .label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin:0 0 2px}
+  .value{margin:0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all}
+  .copy{cursor:pointer;background:transparent;border:1px solid var(--line);color:var(--fg);padding:4px 10px;border-radius:6px;font-size:12px;line-height:1}
+  .copy:hover{border-color:var(--accent);color:var(--accent)}
+  .copy.ok{border-color:var(--accent);color:var(--accent)}
+  .cta{display:block;width:100%;text-align:center;background:var(--accent);color:#0b0f10;border:none;border-radius:10px;padding:12px 16px;font-size:15px;font-weight:600;cursor:pointer;text-decoration:none;margin-top:8px}
+  .cta:hover{filter:brightness(1.05)}
+  .placeholder{color:#fbbf24;font-size:13px;border:1px dashed #fbbf24;border-radius:8px;padding:10px;margin-top:8px}
+  footer{color:var(--muted);font-size:12px;text-align:center;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>Поддержать проект</h1>
+    <p>Любая сумма помогает развитию. Спасибо!</p>
+  </header>
+
+  <section class="card" aria-label="WebMoney">
+    <div class="row">
+      <div>
+        <p class="label">WMX</p>
+        <p class="value">X535959607727</p>
+      </div>
+      <button class="copy" type="button" data-copy="X535959607727">Скопировать</button>
+    </div>
+    <div class="row">
+      <div>
+        <p class="label">WMZ (USD)</p>
+        <p class="value">Z964130432118</p>
+      </div>
+      <button class="copy" type="button" data-copy="Z964130432118">Скопировать</button>
+    </div>
+    <div class="row">
+      <div>
+        <p class="label">WME (EUR)</p>
+        <p class="value">E868564333418</p>
+      </div>
+      <button class="copy" type="button" data-copy="E868564333418">Скопировать</button>
+    </div>
+    <div class="row">
+      <div>
+        <p class="label">WMT</p>
+        <p class="value">T800772958248</p>
+      </div>
+      <button class="copy" type="button" data-copy="T800772958248">Скопировать</button>
+    </div>
+    <div class="row">
+      <div>
+        <p class="label">WML (LTC)</p>
+        <p class="value">L507613571427</p>
+      </div>
+      <button class="copy" type="button" data-copy="L507613571427">Скопировать</button>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Сбербанк и ЮMoney">
+    <div class="placeholder">Сбербанк и ЮMoney — добавьте реквизиты в README.md, чтобы блоки появились здесь.</div>
+  </section>
+
+  <a class="cta" href="pay.html" target="_blank" rel="noopener">Открыть полную страницу с QR</a>
+
+  <footer>webmoney · qr · копировать</footer>
+</div>
+
+<script>
+  document.querySelectorAll('.copy').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const text = btn.dataset.copy;
+      try{ await navigator.clipboard.writeText(text); }
+      catch(_){ const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+      const old=btn.textContent; btn.textContent='✓'; btn.classList.add('ok');
+      setTimeout(()=>{ btn.textContent=old; btn.classList.remove('ok'); },1200);
+    });
+  });
+</script>
+</body>
+</html>

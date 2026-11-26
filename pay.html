@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Поддержать проект — реквизиты для оплаты</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0f1115">
+<style>
+  :root{
+    --bg:#0f1115; --card:#171a21; --card2:#1e222b; --fg:#e9ecf1; --muted:#9aa3b2;
+    --accent:#5eead4; --line:#262b35; --warn:#fbbf24;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:24px 16px 56px}
+  header{margin:0 0 24px}
+  h1{margin:0 0 6px;font-size:24px;letter-spacing:.2px}
+  .sub{color:var(--muted);margin:0}
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;gap:14px;align-items:flex-start}
+  .card.placeholder{border-style:dashed;border-color:var(--warn);background:var(--card2)}
+  .qr{flex:0 0 auto;width:128px;height:128px;border-radius:8px;background:#fff;padding:6px}
+  .qr img{display:block;width:100%;height:100%}
+  .info{flex:1 1 auto;min-width:0}
+  .name{font-weight:600;margin:0 0 2px}
+  .type{color:var(--muted);font-size:13px;margin:0 0 10px}
+  .acc{display:flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all}
+  .acc code{flex:1 1 auto}
+  .copy{cursor:pointer;background:transparent;border:1px solid var(--line);color:var(--fg);padding:4px 10px;border-radius:6px;font-size:12px;line-height:1}
+  .copy:hover{border-color:var(--accent);color:var(--accent)}
+  .copy.ok{border-color:var(--accent);color:var(--accent)}
+  .placeholder-text{color:var(--warn);font-size:13px;margin:6px 0 10px}
+  .hint{color:var(--muted);font-size:12px;margin:8px 2px 0}
+  .open{cursor:pointer;background:transparent;border:1px solid var(--line);color:var(--fg);padding:6px 10px;border-radius:6px;font-size:13px;margin-top:8px}
+  .open:hover{border-color:var(--accent);color:var(--accent)}
+  details{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+  details summary{cursor:pointer;font-weight:600}
+  details code{background:var(--card2);padding:2px 6px;border-radius:4px}
+  footer{color:var(--muted);font-size:12px;margin-top:18px;text-align:center}
+  @media (max-width:380px){.qr{width:104px;height:104px}.card{padding:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Поддержать проект</h1>
+    <p class="sub">Спасибо за поддержку. Выберите удобный способ — данные и QR-код ниже.</p>
+  </header>
+
+  <main class="grid" id="grid">
+    <!-- WebMoney кошельки -->
+    <section class="card" data-acc="X535959607727">
+      <div class="qr"><img src="qr/wm-x.png" alt="QR для WMX"></div>
+      <div class="info">
+        <p class="name">WebMoney</p>
+        <p class="type">WMX — Bitcoin-эквивалент</p>
+        <div class="acc"><code>X535959607727</code><button class="copy" type="button">Скопировать</button></div>
+      </div>
+    </section>
+    <section class="card" data-acc="Z964130432118">
+      <div class="qr"><img src="qr/wm-z.png" alt="QR для WMZ"></div>
+      <div class="info">
+        <p class="name">WebMoney</p>
+        <p class="type">WMZ — USD</p>
+        <div class="acc"><code>Z964130432118</code><button class="copy" type="button">Скопировать</button></div>
+      </div>
+    </section>
+    <section class="card" data-acc="E868564333418">
+      <div class="qr"><img src="qr/wm-e.png" alt="QR для WME"></div>
+      <div class="info">
+        <p class="name">WebMoney</p>
+        <p class="type">WME — EUR</p>
+        <div class="acc"><code>E868564333418</code><button class="copy" type="button">Скопировать</button></div>
+      </div>
+    </section>
+    <section class="card" data-acc="T800772958248">
+      <div class="qr"><img src="qr/wm-t.png" alt="QR для WMT"></div>
+      <div class="info">
+        <p class="name">WebMoney</p>
+        <p class="type">WMT — титульные знаки</p>
+        <div class="acc"><code>T800772958248</code><button class="copy" type="button">Скопировать</button></div>
+      </div>
+    </section>
+    <section class="card" data-acc="L507613571427">
+      <div class="qr"><img src="qr/wm-l.png" alt="QR для WML"></div>
+      <div class="info">
+        <p class="name">WebMoney</p>
+        <p class="type">WML — лайткоин</p>
+        <div class="acc"><code>L507613571427</code><button class="copy" type="button">Скопировать</button></div>
+      </div>
+    </section>
+
+    <!-- Заглушки для Сбера и ЮMoney — заполнить позже -->
+    <section class="card placeholder">
+      <div class="qr" style="display:flex;align-items:center;justify-content:center;color:#555;font-size:12px">QR</div>
+      <div class="info">
+        <p class="name">Сбербанк</p>
+        <p class="type">Перевод по номеру карты / телефона</p>
+        <p class="placeholder-text">Не заполнено — добавьте номер карты или телефона в README.</p>
+        <button class="open" type="button" data-fill="sber">Заполнить…</button>
+      </div>
+    </section>
+    <section class="card placeholder">
+      <div class="qr" style="display:flex;align-items:center;justify-content:center;color:#555;font-size:12px">QR</div>
+      <div class="info">
+        <p class="name">ЮMoney</p>
+        <p class="type">Бывший Яндекс.Деньги — кошелёк или карта</p>
+        <p class="placeholder-text">Не заполнено — добавьте номер кошелька 41001… и ссылку в README.</p>
+        <button class="open" type="button" data-fill="yoomoney">Заполнить…</button>
+      </div>
+    </section>
+  </main>
+
+  <details>
+    <summary>Как платить через WebMoney по QR</summary>
+    <ol>
+      <li>Откройте приложение WebMoney Keeper или любой QR-сканер.</li>
+      <li>Наведите камеру на код нужного кошелька.</li>
+      <li>Подтвердите перевод — ссылка <code>webmoney.ru/<кошелёк></code> уже зашита в QR.</li>
+    </ol>
+    <p class="hint">Если QR не открывается — скопируйте номер кошелька кнопкой «Скопировать» и переведите вручную.</p>
+  </details>
+
+  <footer>Страница сгенерирована автоматически. Реквизиты хранятся в <code>Many.txt</code>.</footer>
+</div>
+
+<script>
+  // Копирование номера кошелька
+  document.querySelectorAll('.copy').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const code = btn.parentElement.querySelector('code').textContent.trim();
+      try{
+        await navigator.clipboard.writeText(code);
+      }catch(_){
+        const ta=document.createElement('textarea');ta.value=code;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();
+      }
+      const old=btn.textContent;btn.textContent='Скопировано';btn.classList.add('ok');
+      setTimeout(()=>{btn.textContent=old;btn.classList.remove('ok')},1500);
+    });
+  });
+  // Подсказка для заглушек
+  document.querySelectorAll('[data-fill]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const which = btn.dataset.fill;
+      const msg = which === 'sber'
+        ? 'Откройте README.md в папке !Potok — там раздел «Сбербанк». Заполните номер карты/телефона, я заменю заглушку и сгенерирую QR.'
+        : 'Откройте README.md в папке !Potok — там раздел «ЮMoney». Заполните номер кошелька, я заменю заглушку и сгенерирую QR.';
+      alert(msg);
+    });
+  });
+</script>
+</body>
+</html>
