@@ -79,29 +79,27 @@ QR ведут на `https://webmoney.ru/<кошелёк>` — приложени
 `https://qr.nspk.ru/AS1000?type=01&amount=&currency=RUB&description=...&placeholder=phone` —
 я сделаю PNG по ней.
 
-## ЮMoney (нужно заполнить)
+## ЮMoney (уже работает)
 
-Впишите сюда нужное, и я добавлю блок на страницу и сгенерирую QR:
+- **Кошелёк:** `41001314339971`
+- **QR-код:** `qr/yoo.png` (ведёт на quickpay-форму 300 ₽, оплата с карты)
+- **Кнопка «Перевести 300 ₽»** на странице — открывает quickpay.
+- **Прямая ссылка для перевода:** `https://yoomoney.ru/transfer/to/41001314339971`
 
-- **Номер кошелька:** `41001 ___________`
-- **Ссылка-визитка:** `https://yoomoney.ru/to/<ID>`
-- **Публичное имя:** `_______________`
-
-QR можно сделать либо по визитке (откроется ваш профиль), либо по
-`https://yoomoney.ru/quickpay/...` (форма быстрой оплаты с суммой и
-назначением).
-
-### Готовый шаблон quickpay-ссылки
-
-Когда у вас будет ID кошелька (`receiver` — это 15 цифр, его можно посмотреть
-в [ЮMoney → Настройки → Идентификаторы](https://yoomoney.ru/settings)),
-впишите сюда, и я подставлю в страницу и QR:
+### Готовый quickpay URL
 
 ```
-https://yoomoney.ru/quickpay/confirm?receiver=ВАШ_ID&quickpay-form=donate&paymentType=AC&sum=300&label=donate&successURL=https://example.com/thanks
+https://yoomoney.ru/quickpay/confirm?receiver=41001314339971&quickpay-form=donate&paymentType=AC&sum=300&label=donate
 ```
 
+`paymentType=AC` — с банковской карты; `paymentType=PC` — со счёта ЮMoney.
 Полный список параметров — `https://yoomoney.ru/docs/payments/shopping-api/quickpay`.
+
+> **Заметка:** номер кошелька 41001314339971 сам по себе не равен
+> 15-значному `receiver` ID. Здесь он работает как `receiver` — видимо,
+> для кошельков-физиков ЮMoney принимает номер напрямую. Если в будущем
+> перестанет — найти `receiver` можно в [ЮMoney → Настройки →
+> Идентификаторы](https://yoomoney.ru/settings).
 
 ## Как обновить
 

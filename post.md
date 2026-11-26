@@ -10,6 +10,7 @@
 ```
 Поддержать проект: <ссылка на pay.html>
 WebMoney: X535959607727 · Z964130432118 · E868564333418 · T800772958248 · L507613571427
+ЮMoney: 41001314339971 (или 300 ₽ → https://yoomoney.ru/quickpay/confirm?receiver=41001314339971&quickpay-form=donate&paymentType=AC&sum=300&label=donate)
 ```
 
 ## Длинный вариант (пост в VK/Telegram)
@@ -27,8 +28,12 @@ WebMoney: X535959607727 · Z964130432118 · E868564333418 · T800772958248 · L5
 • WMT: T800772958248
 • WML (LTC): L507613571427
 
-Сбербанк и ЮMoney — скоро добавим (QR генерируется после того,
-как укажете реквизиты в README).
+ЮMoney (бывшие Яндекс.Деньги):
+• Кошелёк: 41001314339971
+• Перевести 300 ₽: https://yoomoney.ru/quickpay/confirm?receiver=41001314339971&quickpay-form=donate&paymentType=AC&sum=300&label=donate
+
+Сбербанк — скоро добавим (QR генерируется после того, как укажете
+реквизиты в README).
 
 Спасибо за поддержку ❤️
 ```
