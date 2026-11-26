@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ad ROI Calculator — Telegram/VK/Яндекс реклама</title>
+<meta name="description" content="Бесплатный калькулятор ROI рекламы: расходы, CTR, конверсия, средний чек → прибыль, ROI, стоимость лида, точка безубыточности. Для Telegram Ads, VK Реклама, Яндекс.Директ.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0f1115">
+<meta property="og:title" content="Ad ROI Calculator">
+<meta property="og:description" content="Считает прибыль, ROI, CPL и точку безубыточности. Telegram Ads, VK, Яндекс.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="og-image.png">
+<style>
+  :root{--bg:#0f1115;--card:#171a21;--card2:#1e222b;--fg:#e9ecf1;--muted:#9aa3b2;--accent:#5eead4;--line:#262b35;--warn:#fbbf24;--good:#34d399;--bad:#f87171}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:24px 16px 56px}
+  header{margin:0 0 18px}
+  h1{margin:0 0 6px;font-size:26px}
+  .sub{color:var(--muted);margin:0;font-size:14px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .row{margin-bottom:12px}
+  label{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
+  .unit{color:var(--muted);font-size:11px;margin-left:6px}
+  input[type=number]{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--fg);padding:8px 10px;border-radius:6px;font:inherit;color-scheme:dark}
+  .preset{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+  .preset button{background:transparent;border:1px solid var(--line);color:var(--fg);padding:4px 10px;border-radius:999px;font-size:12px;cursor:pointer}
+  .preset button:hover{border-color:var(--accent);color:var(--accent)}
+  .preset button.on{background:var(--accent);color:#0b0f10;border-color:var(--accent);font-weight:600}
+  .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:14px}
+  .metric{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:14px}
+  .metric .lbl{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+  .metric .val{font-size:24px;font-weight:700;color:var(--accent);margin-top:6px;font-variant-numeric:tabular-nums}
+  .metric.profit .val{color:var(--good)}
+  .metric.loss .val{color:var(--bad)}
+  .tip{background:var(--card);border:1px dashed var(--warn);border-radius:10px;padding:12px;margin-top:14px;color:var(--warn);font-size:13px;display:none}
+  .tip.show{display:block}
+  .cta{display:inline-block;background:var(--accent);color:#0b0f10;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:600;text-decoration:none;margin-top:6px}
+  button.cta{cursor:pointer;border:none}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Ad ROI Calculator</h1>
+    <p class="sub">Для Telegram Ads, VK Реклама, Яндекс.Директ. Введите данные — узнайте, выгодна ли кампания.</p>
+  </header>
+
+  <div class="panel">
+    <div class="grid">
+      <div>
+        <div class="row">
+          <label>Расход на рекламу <span class="unit">₽</span></label>
+          <input type="number" id="spend" min="0" step="100" value="10000">
+        </div>
+        <div class="row">
+          <label>Показов</label>
+          <input type="number" id="impressions" min="0" value="50000">
+        </div>
+        <div class="row">
+          <label>Кликов</label>
+          <input type="number" id="clicks" min="0" value="500">
+        </div>
+      </div>
+      <div>
+        <div class="row">
+          <label>Продаж / заявок</label>
+          <input type="number" id="sales" min="0" value="20">
+        </div>
+        <div class="row">
+          <label>Средний чек <span class="unit">₽</span></label>
+          <input type="number" id="avg" min="0" step="100" value="1500">
+        </div>
+        <div class="row">
+          <label>Маржа <span class="unit">% (от чека)</span></label>
+          <input type="number" id="margin" min="0" max="100" step="1" value="40">
+        </div>
+      </div>
+    </div>
+
+    <h4 style="margin:14px 0 6px;font-size:14px;color:var(--muted)">Пресеты (Telegram Ads / VK / Яндекс)</h4>
+    <div class="preset">
+      <button data-platform="tg" type="button">Telegram Ads</button>
+      <button data-platform="vk" type="button">VK Реклама</button>
+      <button data-platform="ya" type="button">Яндекс.Директ</button>
+      <button data-platform="off" type="button">Без рекламы (база)</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="metrics">
+      <div class="metric"><div class="lbl">CTR</div><div class="val" id="ctr">—</div></div>
+      <div class="metric"><div class="lbl">Конверсия в продажу</div><div class="val" id="cr">—</div></div>
+      <div class="metric"><div class="lbl">CPC (за клик)</div><div class="val" id="cpc">—</div></div>
+      <div class="metric"><div class="lbl">CPA (за заявку)</div><div class="val" id="cpa">—</div></div>
+      <div class="metric"><div class="lbl">Выручка</div><div class="val" id="rev">—</div></div>
+      <div class="metric"><div class="lbl">Прибыль</div><div class="val" id="profit">—</div></div>
+      <div class="metric"><div class="lbl">ROI</div><div class="val" id="roi">—</div></div>
+      <div class="metric"><div class="lbl">Точка безубыточности</div><div class="val" id="breakeven">—</div></div>
+    </div>
+    <div class="tip" id="tip"></div>
+  </div>
+
+  <div class="panel">
+    <h3 style="margin:0 0 6px">Понравился инструмент?</h3>
+    <p class="sub" style="margin:0 0 8px">Бесплатный, без регистрации. Если сэкономил время — можно сказать «спасибо».</p>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+      <input type="number" id="sum" min="10" max="15000" step="10" value="100" style="width:90px;background:var(--card2);border:1px solid var(--line);color:var(--fg);padding:6px 10px;border-radius:6px;font:inherit">
+      <button class="cta" data-sum="50" type="button">50</button>
+      <button class="cta" data-sum="100" type="button">100</button>
+      <button class="cta" data-sum="300" type="button">300</button>
+      <a class="cta" id="pay" href="#" target="_blank" rel="noopener">Спасибо через ЮMoney →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const PRESETS = {
+  tg: { spend: 10000, impressions: 50000,  clicks: 200, sales: 8,  avg: 1500, margin: 40 },
+  vk: { spend: 10000, impressions: 30000,  clicks: 300, sales: 12, avg: 1500, margin: 40 },
+  ya: { spend: 10000, impressions: 20000,  clicks: 500, sales: 25, avg: 1500, margin: 40 },
+  off:{ spend: 0,     impressions: 0,      clicks: 0,   sales: 5,  avg: 1500, margin: 40 }
+};
+
+document.querySelectorAll('.preset button').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.preset button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    const p = PRESETS[b.dataset.platform];
+    $('spend').value = p.spend; $('impressions').value = p.impressions;
+    $('clicks').value = p.clicks; $('sales').value = p.sales;
+    $('avg').value = p.avg; $('margin').value = p.margin;
+    render();
+  });
+});
+
+function fmt(n, dec=0){ if (!Number.isFinite(n)) return '—'; return n.toLocaleString('ru-RU',{minimumFractionDigits:dec, maximumFractionDigits:dec}); }
+function pct(n){ if (!Number.isFinite(n)) return '—'; return (n*100).toFixed(1) + '%'; }
+
+function render(){
+  const spend = parseFloat($('spend').value) || 0;
+  const imp   = parseFloat($('impressions').value) || 0;
+  const clk   = parseFloat($('clicks').value) || 0;
+  const sales = parseFloat($('sales').value) || 0;
+  const avg   = parseFloat($('avg').value) || 0;
+  const margin= parseFloat($('margin').value) || 0;
+
+  const ctr = imp > 0 ? clk/imp : NaN;
+  const cr  = clk > 0 ? sales/clk : NaN;
+  const cpc = clk > 0 ? spend/clk : NaN;
+  const cpa = sales > 0 ? spend/sales : NaN;
+  const revenue = sales * avg;
+  const profit = revenue * (margin/100) - spend;
+  const roi = spend > 0 ? profit / spend : NaN;
+  // Безубыточность: spend = sales * avg * (margin/100) → sales = spend / (avg * margin/100)
+  const be = (avg > 0 && margin > 0) ? spend / (avg * margin/100) : NaN;
+
+  $('ctr').textContent  = pct(ctr);
+  $('cr').textContent   = pct(cr);
+  $('cpc').textContent  = fmt(cpc, 2) + ' ₽';
+  $('cpa').textContent  = fmt(cpa) + ' ₽';
+  $('rev').textContent  = fmt(revenue) + ' ₽';
+  $('profit').textContent = (profit >= 0 ? '+' : '') + fmt(profit) + ' ₽';
+  $('roi').textContent  = pct(roi);
+  $('breakeven').textContent = Number.isFinite(be) ? Math.ceil(be) + ' продаж' : '—';
+
+  // Цвета прибыли и подсказки
+  document.querySelectorAll('.metric').forEach(m => m.classList.remove('profit','loss'));
+  const profitEl = $('profit').parentElement;
+  profitEl.classList.add(profit >= 0 ? 'profit' : 'loss');
+
+  const tip = $('tip');
+  if (profit < 0){
+    let msg = '';
+    if (Number.isFinite(cpa) && cpa > avg * (margin/100)) msg = 'Стоимость заявки выше, чем маржа с одной продажи. Кампания убыточна.';
+    else if (Number.isFinite(roi) && roi < 0) msg = `ROI ${pct(roi)}. На каждый вложенный ₽ возвращается ${(1+roi).toFixed(2)} ₽ (с учётом маржи).`;
+    if (msg){ tip.textContent = msg; tip.classList.add('show'); } else tip.classList.remove('show');
+  } else {
+    tip.classList.remove('show');
+  }
+}
+
+['spend','impressions','clicks','sales','avg','margin'].forEach(id => $(id).addEventListener('input', render));
+render();
+
+(function(){
+  const sum = $('sum'), pay = $('pay'), btns = document.querySelectorAll('[data-sum]');
+  const base = 'https://yoomoney.ru/quickpay/confirm?receiver=41001314339971&quickpay-form=donate&paymentType=AC&label=ad-roi&sum=';
+  function u(){
+    let v = parseInt(sum.value, 10);
+    if (!Number.isFinite(v) || v < 10) v = 10; if (v > 15000) v = 15000;
+    sum.value = v; pay.href = base + v;
+  }
+  sum.addEventListener('input', u);
+  btns.forEach(b => b.addEventListener('click', () => { sum.value = b.dataset.sum; u(); }));
+  u();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WCAG Contrast Checker — проверка контраста по AA/AAA</title>
+<meta name="description" content="Бесплатный онлайн-калькулятор контраста цветов по WCAG 2.1: коэффициент, проверка AA и AAA для обычного и крупного текста. Меняйте цвета — видите оценку мгновенно.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0f1115">
+<meta property="og:title" content="WCAG Contrast Checker">
+<meta property="og:description" content="Проверка контраста по WCAG 2.1: AA / AAA / крупный текст. Мгновенный результат.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="og-image.png">
+<style>
+  :root{--bg:#0f1115;--card:#171a21;--card2:#1e222b;--fg:#e9ecf1;--muted:#9aa3b2;--accent:#5eead4;--line:#262b35;--warn:#fbbf24;--bad:#f87171;--good:#34d399}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:24px 16px 56px}
+  header{margin:0 0 18px}
+  h1{margin:0 0 6px;font-size:26px}
+  .sub{color:var(--muted);margin:0;font-size:14px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+  .pick{display:flex;gap:10px;align-items:center}
+  .pick input[type=color]{width:54px;height:42px;border:1px solid var(--line);border-radius:6px;background:transparent;padding:0;cursor:pointer}
+  .pick input[type=text]{flex:1;background:var(--card2);border:1px solid var(--line);color:var(--fg);padding:8px 10px;border-radius:6px;font:inherit;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+  .swap{cursor:pointer;background:transparent;border:1px solid var(--line);color:var(--fg);padding:6px 12px;border-radius:6px;font-size:13px}
+  .swap:hover{border-color:var(--accent);color:var(--accent)}
+  .ratio{font-size:64px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--accent);margin:6px 0}
+  .verdict{font-size:15px;margin-bottom:10px}
+  .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;margin-right:6px;font-weight:600}
+  .pass{background:rgba(52,211,153,.15);color:var(--good);border:1px solid var(--good)}
+  .fail{background:rgba(248,113,113,.15);color:var(--bad);border:1px solid var(--bad)}
+  .preview{margin-top:14px;border-radius:10px;padding:18px;border:1px solid var(--line)}
+  .prev-row{padding:8px 0;border-bottom:1px dashed var(--line)}
+  .prev-row:last-child{border-bottom:0}
+  .small{font-size:14px}
+  .large{font-size:24px;font-weight:600}
+  .cta{display:inline-block;background:var(--accent);color:#0b0f10;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:600;text-decoration:none;margin-top:6px}
+  @media (max-width:560px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>WCAG Contrast Checker</h1>
+    <p class="sub">Проверка контраста по WCAG 2.1: AA / AAA для обычного и крупного текста. Меняйте цвета — оценка обновляется мгновенно.</p>
+  </header>
+
+  <div class="panel">
+    <div class="row">
+      <div>
+        <label style="color:var(--muted);font-size:12px;display:block;margin-bottom:6px">Цвет текста (foreground)</label>
+        <div class="pick">
+          <input type="color" id="fgC" value="#e9ecf1">
+          <input type="text" id="fgT" value="#e9ecf1">
+        </div>
+      </div>
+      <div>
+        <label style="color:var(--muted);font-size:12px;display:block;margin-bottom:6px">Цвет фона (background)</label>
+        <div class="pick">
+          <input type="color" id="bgC" value="#0f1115">
+          <input type="text" id="bgT" value="#0f1115">
+        </div>
+      </div>
+    </div>
+    <button class="swap" id="swap" type="button">↕ Поменять местами</button>
+  </div>
+
+  <div class="panel">
+    <div style="color:var(--muted);font-size:13px">Коэффициент контраста</div>
+    <div class="ratio" id="ratio">—</div>
+    <div class="verdict" id="verdict">—</div>
+    <div>
+      <span class="badge" id="aa-norm">AA обычный —</span>
+      <span class="badge" id="aa-large">AA крупный —</span>
+      <span class="badge" id="aaa-norm">AAA обычный —</span>
+      <span class="badge" id="aaa-large">AAA крупный —</span>
+    </div>
+
+    <div class="preview" id="preview">
+      <div class="prev-row large">Крупный текст 24 px (жирный или 18.5 px+)</div>
+      <div class="prev-row small">Обычный текст 14 px — этот размер используется в 80% интерфейсов и читается хуже всего при плохом контрасте.</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3 style="margin:0 0 6px">Понравился инструмент?</h3>
+    <p class="sub" style="margin:0 0 8px">Бесплатный, без регистрации. Если сэкономил время — можно сказать «спасибо».</p>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+      <input type="number" id="sum" min="10" max="15000" step="10" value="100" style="width:90px;background:var(--card2);border:1px solid var(--line);color:var(--fg);padding:6px 10px;border-radius:6px;font:inherit">
+      <button class="cta" data-sum="50" type="button" style="cursor:pointer">50</button>
+      <button class="cta" data-sum="100" type="button" style="cursor:pointer">100</button>
+      <button class="cta" data-sum="300" type="button" style="cursor:pointer">300</button>
+      <a class="cta" id="pay" href="#" target="_blank" rel="noopener">Спасибо через ЮMoney →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+// WCAG 2.1 relative luminance + contrast ratio
+function parseHex(h){
+  h = (h||'').replace('#','').trim();
+  if (h.length === 3) h = h.split('').map(c=>c+c).join('');
+  if (!/^[0-9a-f]{6}$/i.test(h)) return null;
+  return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)];
+}
+function srgbToLin(c){ c/=255; return c<=0.03928 ? c/12.92 : Math.pow((c+0.055)/1.055, 2.4); }
+function lum([r,g,b]){
+  return 0.2126*srgbToLin(r) + 0.7152*srgbToLin(g) + 0.0722*srgbToLin(b);
+}
+function ratio(fg, bg){
+  const L1 = lum(fg), L2 = lum(bg);
+  const a = Math.max(L1,L2), b = Math.min(L1,L2);
+  return (a + 0.05) / (b + 0.05);
+}
+
+const $ = id => document.getElementById(id);
+
+function syncInputs(){
+  $('fgC').value = $('fgT').value; $('bgC').value = $('bgT').value;
+}
+function render(){
+  const fg = parseHex($('fgT').value), bg = parseHex($('bgT').value);
+  if (!fg || !bg){ $('ratio').textContent='—'; return; }
+  const r = ratio(fg, bg);
+  $('ratio').textContent = r.toFixed(2) + ' : 1';
+  // WCAG 2.1 AA: ≥ 4.5 обычный, ≥ 3 крупный. AAA: ≥ 7 обычный, ≥ 4.5 крупный.
+  const aaN = r >= 4.5, aaL = r >= 3, aaaN = r >= 7, aaaL = r >= 4.5;
+  const set = (id, ok) => { const el = $(id); el.textContent = el.id + ' —'; el.classList.toggle('pass', ok); el.classList.toggle('fail', !ok); el.textContent = el.textContent.split('—')[0].trim() + ' — ' + (ok ? 'PASS' : 'FAIL'); };
+  set('aa-norm',   aaN);
+  set('aa-large',  aaL);
+  set('aaa-norm',  aaaN);
+  set('aaa-large', aaaL);
+  if (aaaN)        $('verdict').textContent = 'Отлично. Проходит все уровни WCAG.';
+  else if (aaN)    $('verdict').textContent = 'Хорошо. Проходит AA. Для AAA увеличьте контраст.';
+  else if (aaL)    $('verdict').textContent = 'Только крупный текст. Для обычного — увеличьте контраст.';
+  else             $('verdict').textContent = 'Не проходит WCAG. Измените один из цветов.';
+  $('preview').style.background = '#' + $('bgT').value.replace('#','');
+  $('preview').style.color = '#' + $('fgT').value.replace('#','');
+  window.__c = r;
+}
+
+['fgC','bgC'].forEach(id => $(id).addEventListener('input', e => {
+  const other = id==='fgC' ? 'fgT' : 'bgT';
+  $(other).value = e.target.value; render();
+}));
+['fgT','bgT'].forEach(id => $(id).addEventListener('input', e => {
+  if (parseHex(e.target.value)) render();
+}));
+$('swap').addEventListener('click', () => {
+  const t = $('fgT').value; $('fgT').value = $('bgT').value; $('bgT').value = t;
+  syncInputs(); render();
+});
+
+render();
+
+(function(){
+  const sum = $('sum'), pay = $('pay'), btns = document.querySelectorAll('[data-sum]');
+  const base = 'https://yoomoney.ru/quickpay/confirm?receiver=41001314339971&quickpay-form=donate&paymentType=AC&label=contrast&sum=';
+  function u(){
+    let v = parseInt(sum.value, 10);
+    if (!Number.isFinite(v) || v < 10) v = 10; if (v > 15000) v = 15000;
+    sum.value = v; pay.href = base + v;
+  }
+  sum.addEventListener('input', u);
+  btns.forEach(b => b.addEventListener('click', () => { sum.value = b.dataset.sum; u(); }));
+  u();
+})();
+</script>
+</body>
+</html>

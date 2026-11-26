@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SEO Meta Generator — title, description, OG, JSON-LD</title>
+<meta name="description" content="Бесплатный генератор SEO-метатегов: title, description, canonical, Open Graph, Twitter Card, JSON-LD Organization. Копирование в один клик.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0f1115">
+<meta property="og:title" content="SEO Meta Generator">
+<meta property="og:description" content="title, description, canonical, OG, JSON-LD — готово за 30 секунд.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="og-image.png">
+<style>
+  :root{--bg:#0f1115;--card:#171a21;--card2:#1e222b;--fg:#e9ecf1;--muted:#9aa3b2;--accent:#5eead4;--line:#262b35;--warn:#fbbf24;--good:#34d399;--bad:#f87171}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 16px 56px}
+  header{margin:0 0 18px}
+  h1{margin:0 0 6px;font-size:26px}
+  .sub{color:var(--muted);margin:0;font-size:14px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  label{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
+  input[type=text],input[type=url],textarea,select{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--fg);padding:8px 10px;border-radius:6px;font:inherit;color-scheme:dark}
+  textarea{min-height:60px;resize:vertical}
+  .row{margin-bottom:10px}
+  .meter{height:6px;border-radius:3px;background:var(--card2);overflow:hidden;margin-top:4px}
+  .meter-fill{height:100%;width:0%;transition:width .15s}
+  .ok{background:var(--good)}.warn{background:var(--warn)}.bad{background:var(--bad)}
+  .meter-text{font-size:11px;color:var(--muted);margin-top:2px}
+  pre{margin:0;background:#0b0f10;border:1px solid var(--line);border-radius:8px;padding:14px;color:var(--fg);overflow:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;max-height:420px}
+  .btn-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  button.cta{background:var(--accent);color:#0b0f10;border:none;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer}
+  button.cta:hover{filter:brightness(1.05)}
+  a.cta{display:inline-block;background:var(--accent);color:#0b0f10;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:600;text-decoration:none}
+  .preview{border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:10px}
+  .preview .p-title{color:#1a0dab;font-size:18px;line-height:1.3}
+  .preview .p-url{color:#006621;font-size:13px;margin:2px 0}
+  .preview .p-desc{color:#4d5156;font-size:13px;line-height:1.4}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>SEO Meta Generator</h1>
+    <p class="sub">Заполните форму — получите готовый блок <code>&lt;head&gt;</code> для сайта. Title, description, canonical, Open Graph, Twitter Card, JSON-LD Organization.</p>
+  </header>
+
+  <div class="panel">
+    <div class="grid">
+      <div>
+        <div class="row"><label>Название сайта (title)</label><input type="text" id="title" value="Мини-инструменты для дизайнеров и разработчиков"></div>
+        <div class="row"><label>Описание (description)</label><textarea id="desc">Бесплатные онлайн-инструменты: WCAG-контраст, CSS-переменные, генератор промптов, чек-лист лендинга. Без регистрации.</textarea></div>
+        <div class="row"><label>URL сайта (canonical)</label><input type="url" id="url" value="https://example.com/"></div>
+        <div class="row"><label>Картинка для шеринга (1200×630)</label><input type="url" id="ogimg" value="https://example.com/og-image.png"></div>
+        <div class="row"><label>Название бренда</label><input type="text" id="brand" value="MiniTools"></div>
+        <div class="row"><label>Twitter-аккаунт (без @)</label><input type="text" id="tw" placeholder="minitools"></div>
+      </div>
+      <div>
+        <div class="row"><label>Title — метр</label>
+          <div class="meter"><div class="meter-fill" id="titleBar"></div></div>
+          <div class="meter-text" id="titleTxt">—</div>
+        </div>
+        <div class="row"><label>Description — метр</label>
+          <div class="meter"><div class="meter-fill" id="descBar"></div></div>
+          <div class="meter-text" id="descTxt">—</div>
+        </div>
+        <div class="row"><label>Превью в Google</label>
+          <div class="preview">
+            <div class="p-title" id="pv-title">—</div>
+            <div class="p-url"   id="pv-url">—</div>
+            <div class="p-desc"  id="pv-desc">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3 style="margin:0 0 8px">Готовый &lt;head&gt;</h3>
+    <pre id="out"></pre>
+    <div class="btn-row">
+      <button class="cta" id="copy" type="button">Скопировать всё</button>
+      <button class="cta" id="copyOg" type="button">Только OG/Twitter</button>
+      <button class="cta" id="copyJsonLd" type="button">Только JSON-LD</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3 style="margin:0 0 6px">Понравился инструмент?</h3>
+    <p class="sub" style="margin:0 0 8px">Бесплатный, без регистрации. Если сэкономил время — можно сказать «спасибо».</p>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+      <input type="number" id="sum" min="10" max="15000" step="10" value="100" style="width:90px;background:var(--card2);border:1px solid var(--line);color:var(--fg);padding:6px 10px;border-radius:6px;font:inherit">
+      <button class="cta" data-sum="50" type="button">50</button>
+      <button class="cta" data-sum="100" type="button">100</button>
+      <button class="cta" data-sum="300" type="button">300</button>
+      <a class="cta" id="pay" href="#" target="_blank" rel="noopener">Спасибо через ЮMoney →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function bar(id, len, max, ok){
+  const el = $(id); el.style.width = Math.min(100, len/max*100)+'%';
+  el.className = 'meter-fill ' + (ok ? 'ok' : (len > max ? 'bad' : 'warn'));
+}
+
+function escapeHtml(s){ return (s||'').replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+
+function build(){
+  const t  = $('title').value.trim();
+  const d  = $('desc').value.trim();
+  const u  = $('url').value.trim();
+  const og = $('ogimg').value.trim();
+  const b  = $('brand').value.trim() || 'Brand';
+  const tw = $('tw').value.trim();
+  const head = `<title>${escapeHtml(t)}</title>
+<meta name="description" content="${escapeHtml(d)}">
+<link rel="canonical" href="${escapeHtml(u)}">
+<meta property="og:title" content="${escapeHtml(t)}">
+<meta property="og:description" content="${escapeHtml(d)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${escapeHtml(u)}">
+<meta property="og:image" content="${escapeHtml(og)}">
+<meta property="og:site_name" content="${escapeHtml(b)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${escapeHtml(t)}">
+<meta name="twitter:description" content="${escapeHtml(d)}">
+<meta name="twitter:image" content="${escapeHtml(og)}">${tw ? '\n<meta name="twitter:site" content="@'+escapeHtml(tw)+'">':''}`;
+
+  const jsonLd = JSON.stringify({
+    "@context":"https://schema.org",
+    "@type":"Organization",
+    "name": b,
+    "url": u,
+    "logo": og,
+    "sameAs": []
+  }, null, 2);
+
+  const open  = '<script type="application/ld+json">';
+  const close = '<' + '/script>';
+  const block = open + '\n' + jsonLd + '\n' + close;
+  return { head, jsonLd, all: head + '\n\n' + block };
+}
+
+function render(){
+  const t = $('title').value, d = $('desc').value, u = $('url').value;
+  const okT = t.length >= 30 && t.length <= 60;
+  const okD = d.length >= 110 && d.length <= 160;
+  bar('titleBar', t.length, 60, okT);
+  bar('descBar',  d.length, 160, okD);
+  $('titleTxt').textContent = `${t.length} символов — ${okT ? 'нормально' : (t.length < 30 ? 'добавьте текст' : 'сократите')}.`;
+  $('descTxt').textContent  = `${d.length} символов — ${okD ? 'нормально' : (d.length < 110 ? 'добавьте текст' : 'сократите')}.`;
+  $('pv-title').textContent = t || '—';
+  $('pv-url').textContent   = (u||'').replace(/^https?:\/\//,'');
+  $('pv-desc').textContent  = d || '—';
+  const { all, head, jsonLd } = build();
+  $('out').textContent = all;
+  window.__m = { all, head, jsonLd };
+}
+
+['title','desc','url','ogimg','brand','tw'].forEach(id => $(id).addEventListener('input', render));
+render();
+
+function copy(t, btn){ navigator.clipboard.writeText(t).then(() => {
+  const old = btn.textContent; btn.textContent = '✓';
+  setTimeout(() => btn.textContent = old, 1200);
+});}
+$('copy').addEventListener('click', () => copy(window.__m.all, $('copy')));
+$('copyOg').addEventListener('click', () => copy(window.__m.head, $('copyOg')));
+$('copyJsonLd').addEventListener('click', () => copy('<' + 'script type="application/ld+json">\n'+window.__m.jsonLd+'\n<' + '/script>', $('copyJsonLd')));
+
+(function(){
+  const sum = $('sum'), pay = $('pay'), btns = document.querySelectorAll('[data-sum]');
+  const base = 'https://yoomoney.ru/quickpay/confirm?receiver=41001314339971&quickpay-form=donate&paymentType=AC&label=seo-meta&sum=';
+  function u(){
+    let v = parseInt(sum.value, 10);
+    if (!Number.isFinite(v) || v < 10) v = 10; if (v > 15000) v = 15000;
+    sum.value = v; pay.href = base + v;
+  }
+  sum.addEventListener('input', u);
+  btns.forEach(b => b.addEventListener('click', () => { sum.value = b.dataset.sum; u(); }));
+  u();
+})();
+</script>
+</body>
+</html>
