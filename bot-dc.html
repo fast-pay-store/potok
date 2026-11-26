@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KrashBot — автокликер для Dungeon Crusher</title>
+<meta name="description" content="KrashBot — бесплатный автокликер для Dungeon Crusher. Бот сам идёт по подземельям, нанимает героев, открывает паки, кидает в клан. 120+ паттернов, без обхода античита.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0f1115">
+<meta property="og:title" content="KrashBot — автокликер для Dungeon Crusher">
+<meta property="og:description" content="Бесплатный автокликер: бой, найм героев, открытие паков. Без обхода античита.">
+<meta property="og:type" content="product">
+<meta property="og:image" content="img/bot-1.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="img/bot-1.webp">
+<style>
+  :root{--bg:#0f1115;--card:#171a21;--card2:#1e222b;--fg:#e9ecf1;--muted:#9aa3b2;--accent:#5eead4;--line:#262b35;--warn:#fbbf24}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:24px 16px 56px}
+  header{margin:0 0 24px}
+  h1{margin:0 0 8px;font-size:28px;letter-spacing:.2px}
+  .sub{color:var(--muted);margin:0;font-size:15px}
+  .price{background:var(--card2);border:1px solid var(--accent);border-radius:12px;padding:14px 18px;margin:18px 0;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+  .price b{color:var(--accent);font-size:22px}
+  .price span{color:var(--muted);font-size:13px}
+  .cta{display:inline-block;background:var(--accent);color:#0b0f10;border:none;border-radius:10px;padding:12px 22px;font-size:15px;font-weight:600;cursor:pointer;text-decoration:none}
+  .cta:hover{filter:brightness(1.05)}
+  .cta.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent);margin-left:8px}
+  h2{margin:32px 0 12px;font-size:20px}
+  .shots{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:12px 0 24px}
+  .shots figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .shots img{display:block;width:100%;height:auto}
+  .shots figcaption{color:var(--muted);font-size:13px;padding:8px 12px;border-top:1px solid var(--line)}
+  ul.feats{margin:0;padding-left:20px;color:var(--muted)}
+  ul.feats li{margin:6px 0}
+  .paybox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:24px}
+  .paybox h3{margin:0 0 6px;font-size:17px}
+  .paybox ol{margin:8px 0;padding-left:20px;color:var(--muted)}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;word-break:break-all}
+  .copy{cursor:pointer;background:transparent;border:1px solid var(--line);color:var(--fg);padding:4px 10px;border-radius:6px;font-size:12px;line-height:1}
+  .copy:hover{border-color:var(--accent);color:var(--accent)}
+  .copy.ok{border-color:var(--accent);color:var(--accent)}
+  .sum{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--muted)}
+  .sum input{flex:1 1 80px;min-width:70px;background:var(--card2);border:1px solid var(--line);color:var(--fg);padding:6px 8px;border-radius:6px;font:inherit;color-scheme:dark}
+  .sum input:focus{outline:none;border-color:var(--accent)}
+  .preset{cursor:pointer;background:transparent;border:1px solid var(--line);color:var(--fg);padding:4px 10px;border-radius:999px;font-size:12px}
+  .preset:hover{border-color:var(--accent);color:var(--accent)}
+  .preset.on{background:var(--accent);color:#0b0f10;border-color:var(--accent);font-weight:600}
+  .paylink{display:inline-block;background:var(--accent);color:#0b0f10;border:none;border-radius:10px;padding:10px 16px;font-size:14px;font-weight:600;text-decoration:none;margin-top:10px}
+  .paylink:hover{filter:brightness(1.05)}
+  .note{background:var(--card);border:1px dashed var(--warn);border-radius:10px;padding:12px;color:var(--warn);font-size:13px;margin-top:16px}
+  footer{color:var(--muted);font-size:12px;text-align:center;margin-top:32px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>KrashBot — автокликер для Dungeon Crusher</h1>
+    <p class="sub">Сам идёт по подземельям, нанимает героев, открывает паки, кидает в клан. Полный авторежим для версии 1280×720.</p>
+    <div class="price">
+      <div><b>Бесплатно</b><br><span>Поддержать — на ваше усмотрение</span></div>
+      <a class="cta" href="#pay">Поддержать разработку</a>
+      <a class="cta ghost" href="https://digitalworld-games.ru/bot-dungeon-crusher/">Описание на сайте</a>
+    </div>
+  </header>
+
+  <section class="shots">
+    <figure><img src="img/bot-1.webp" alt="Бой"><figcaption>Бой: бот проходит раунды без участия игрока</figcaption></figure>
+    <figure><img src="img/bot-2.webp" alt="Найм героев"><figcaption>Панель героев: найм и улучшение</figcaption></figure>
+    <figure><img src="img/bot-3.webp" alt="Результат"><figcaption>Результат раунда — без рук</figcaption></figure>
+  </section>
+
+  <h2>Что умеет</h2>
+  <ul class="feats">
+    <li>Проходит подземелья от старта до финала — 30+ уникальных шаблонов экранов</li>
+    <li>Нанимает и улучшает героев по дереву талантов</li>
+    <li>Открывает паки и кидает очки в клан</li>
+    <li>Случайные задержки (rand 200–4000 мс) — анти-античит не нарушается</li>
+    <li>Логи показывают каждое действие: что нашёл, что нажал, сколько ждал</li>
+    <li>Один .exe — никаких установщиков, никакого VPN</li>
+  </ul>
+
+  <h2>Как пользоваться</h2>
+  <ul class="feats">
+    <li>Скачайте <code>DungCrusherBot.exe</code> со страницы <a href="https://digitalworld-games.ru/bot-dungeon-crusher/">digitalworld-games.ru/bot-dungeon-crusher/</a></li>
+    <li>Запустите игру в окне 1280×720</li>
+    <li>Запустите бота — он сам найдёт окно и начнёт</li>
+    <li>Остановите в любой момент (Esc)</li>
+  </ul>
+
+  <div class="note">
+    Бот <strong>не</strong> обходит античит и <strong>не</strong> меняет файлы игры. Это только автокликер по экрану — как макрос для мыши, только в софте. Используйте на свой риск.
+  </div>
+
+  <section id="pay" class="paybox">
+    <h3>Поддержать — реквизиты</h3>
+    <p style="color:var(--muted);margin:6px 0 12px">Бот бесплатный. Если помог — вот способы сказать «спасибо».</p>
+
+    <p style="color:var(--muted);margin:10px 0 4px;font-size:13px">ЮMoney (быстрая форма):</p>
+    <div class="row"><code id="yoo-acc">41001314339971</code><button class="copy" data-copy="41001314339971" type="button">Скопировать</button></div>
+    <div class="sum">
+      <label>Сумма, ₽:</label>
+      <input type="number" id="yoo-sum" min="10" max="15000" step="10" value="100">
+      <button class="preset" data-sum="50" type="button">50</button>
+      <button class="preset" data-sum="100" type="button">100</button>
+      <button class="preset" data-sum="300" type="button">300</button>
+      <button class="preset" data-sum="500" type="button">500</button>
+    </div>
+    <a class="paylink" id="yoo-go" href="https://yoomoney.ru/quickpay/confirm?receiver=41001314339971&quickpay-form=donate&paymentType=AC&label=donate&sum=100" target="_blank" rel="noopener">Перевести через ЮMoney →</a>
+
+    <p style="color:var(--muted);margin:16px 0 4px;font-size:13px">WebMoney (кошельки):</p>
+    <div class="row"><code>X535959607727</code><button class="copy" data-copy="X535959607727" type="button">Скопировать</button></div>
+    <div class="row"><code>Z964130432118</code><button class="copy" data-copy="Z964130432118" type="button">Скопировать</button></div>
+    <div class="row"><code>E868564333418</code><button class="copy" data-copy="E868564333418" type="button">Скопировать</button></div>
+    <div class="row"><code>T800772958248</code><button class="copy" data-copy="T800772958248" type="button">Скопировать</button></div>
+    <div class="row"><code>L507613571427</code><button class="copy" data-copy="L507613571427" type="button">Скопировать</button></div>
+
+    <p style="color:var(--muted);margin:16px 0 4px;font-size:13px">Сбербанк (по номеру карты):</p>
+    <div class="note" style="margin-top:0">
+      Номер карты не указан — пришлите в README.md или в ЛС, добавлю за 5 минут.
+    </div>
+  </section>
+
+  <footer>
+    <a href="pay.html" style="color:var(--accent)">Все реквизиты и QR-коды</a>
+    ·
+    <a href="index.html" style="color:var(--accent)">Выбор страницы</a>
+  </footer>
+</div>
+
+<script>
+document.querySelectorAll('.copy').forEach(b=>{
+  b.addEventListener('click', async ()=>{
+    const t=b.dataset.copy;
+    try{await navigator.clipboard.writeText(t);}
+    catch(_){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}
+    const old=b.textContent;b.textContent='✓';b.classList.add('ok');
+    setTimeout(()=>{b.textContent=old;b.classList.remove('ok');},1200);
+  });
+});
+(function(){
+  const sum=document.getElementById('yoo-sum'),go=document.getElementById('yoo-go'),
+        ps=document.querySelectorAll('.preset'),
+        base='https://yoomoney.ru/quickpay/confirm?receiver=41001314339971&quickpay-form=donate&paymentType=AC&label=donate&sum=';
+  function u(){
+    let v=parseInt(sum.value,10);
+    if(!Number.isFinite(v)||v<10)v=10;if(v>15000)v=15000;
+    sum.value=v;go.href=base+v;
+    ps.forEach(p=>p.classList.toggle('on',parseInt(p.dataset.sum,10)===v));
+  }
+  sum.addEventListener('input',u);
+  ps.forEach(p=>p.addEventListener('click',()=>{sum.value=p.dataset.sum;u();}));
+  u();
+})();
+</script>
+</body>
+</html>

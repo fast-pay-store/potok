@@ -33,6 +33,7 @@
   <div class="seg" role="tablist" aria-label="Вариант страницы">
     <button id="tab-full" class="on" type="button">Полная с QR</button>
     <button id="tab-card" type="button">Визитка</button>
+    <button id="tab-bot" type="button">Бот DC</button>
   </div>
 </div>
 <iframe id="frame" src="pay.html" title="Страница оплаты"></iframe>
@@ -41,14 +42,18 @@
   const frame = document.getElementById('frame');
   const tabFull = document.getElementById('tab-full');
   const tabCard = document.getElementById('tab-card');
+  const tabBot = document.getElementById('tab-bot');
+  const sources = {full:'pay.html', card:'card.html', bot:'bot-dc.html'};
   function show(which){
     tabFull.classList.toggle('on', which==='full');
     tabCard.classList.toggle('on', which==='card');
-    frame.src = which==='full' ? 'pay.html' : 'card.html';
+    tabBot.classList.toggle('on', which==='bot');
+    frame.src = sources[which] || 'pay.html';
     try{ localStorage.setItem('pay-view', which); }catch(_){}
   }
   tabFull.addEventListener('click', ()=>show('full'));
   tabCard.addEventListener('click', ()=>show('card'));
+  tabBot.addEventListener('click', ()=>show('bot'));
   let preferred = null;
   try{ preferred = localStorage.getItem('pay-view'); }catch(_){}
   const isMobile = matchMedia('(max-width:720px)').matches;
