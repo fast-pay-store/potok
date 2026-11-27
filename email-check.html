@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Email Pre-Send Check — 36 пунктов проверки перед рассылкой</title>
+<meta name="description" content="Бесплатный чек-лист из 36 пунктов проверки email перед отправкой: тема, прехедер, текст, спам-слова, мобильная версия, UTM, сегментация, отписка. Итоговый балл и подсказки.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0f1115">
+<meta property="og:title" content="Email Pre-Send Check — 40 пунктов">
+<meta property="og:description" content="Проверь рассылку за 5 минут до отправки. 40 пунктов, итоговый балл, защита от попадания в спам.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="og-image.png">
+<style>
+  :root{--bg:#0f1115;--card:#171a21;--card2:#1e222b;--fg:#e9ecf1;--muted:#9aa3b2;--accent:#5eead4;--line:#262b35;--warn:#fbbf24;--bad:#f87171;--good:#34d399}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:24px 16px 56px}
+  header{margin:0 0 18px}
+  h1{margin:0 0 6px;font-size:26px}
+  .sub{color:var(--muted);margin:0;font-size:14px}
+  .progress{position:sticky;top:0;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:10px;z-index:5}
+  .bar{height:8px;background:var(--card2);border-radius:999px;overflow:hidden}
+  .fill{height:100%;background:var(--accent);width:0%;transition:width .2s}
+  .meta{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:13px;color:var(--muted)}
+  .score{font-size:18px;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+  .group{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+  .group h3{margin:0 0 8px;font-size:17px;display:flex;justify-content:space-between;align-items:center}
+  .group .gdesc{color:var(--muted);font-size:13px;margin:0 0 12px}
+  .item{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer;align-items:flex-start}
+  .item:last-child{border-bottom:0}
+  .item:hover{background:rgba(94,234,212,.04);border-radius:6px}
+  .item input{margin-top:4px;width:18px;height:18px;accent-color:var(--accent);flex-shrink:0}
+  .itxt{flex:1;color:var(--fg);font-size:14px}
+  .itxt small{display:block;color:var(--muted);margin-top:2px;font-size:12px}
+  .done{text-decoration:line-through;color:var(--muted)}
+  .reset{cursor:pointer;background:transparent;border:1px solid var(--line);color:var(--fg);padding:6px 12px;border-radius:6px;font-size:13px}
+  button.cta{background:var(--accent);color:#0b0f10;border:none;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer}
+  a.cta{display:inline-block;background:var(--accent);color:#0b0f10;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:600;text-decoration:none}
+  @media (max-width:560px){.meta{flex-direction:column;align-items:flex-start;gap:6px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Email Pre-Send Check</h1>
+    <p class="sub">36 пунктов проверки перед отправкой. Защищает от попадания в спам, повышает открываемость и конверсию.</p>
+  </header>
+
+  <div class="progress">
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <div class="meta">
+      <span id="progress">0 / 40</span>
+      <span class="score" id="score">0 / 100</span>
+    </div>
+  </div>
+
+  <div style="margin-bottom:10px"><button class="reset" id="reset" type="button">Сбросить прогресс</button></div>
+
+  <div id="groups"></div>
+
+  <div class="group">
+    <h3>Спасибо за проверку</h3>
+    <p class="gdesc">Если чек-лист помог не уйти в спам — можно сказать «спасибо». Это бесплатный инструмент.</p>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+      <input type="number" id="sum" min="10" max="15000" step="10" value="100" style="width:90px;background:var(--card2);border:1px solid var(--line);color:var(--fg);padding:6px 10px;border-radius:6px;font:inherit">
+      <button class="cta" data-sum="50" type="button">50</button>
+      <button class="cta" data-sum="100" type="button">100</button>
+      <button class="cta" data-sum="300" type="button">300</button>
+      <a class="cta" id="pay" href="#" target="_blank" rel="noopener">Спасибо через ЮMoney →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const GROUPS = [
+  { name: '1. Тема и прехедер', desc: 'То, что видит получатель в первую очередь',
+    items: [
+      'Тема ≤ 50 символов (длинные обрезаются на мобильном).',
+      'Тема не содержит CAPS, восклицательных знаков подряд, эмодзи больше одного.',
+      'Тема обещает пользу или интригу, не «Письмо от компании» — иначе 0% открытий.',
+      'Прехедер (preheader) задан явно и дополняет тему (40–90 символов).',
+      'Прехедер не дублирует тему — он про вторую половину ценности.',
+      'Тема не начинается со «Re:» / «FW:» если это не реальный ответ — это триггер спама.',
+      'Имя отправителя — человек или бренд, не «no-reply@...» (у no-reply открытий на 30% меньше).'
+    ]},
+  { name: '2. Тело письма', desc: 'Контент и читаемость',
+    items: [
+      'Первый экран (до первого скролла) — это ценность. Не логотип с кнопкой.',
+      'В одном письме — один призыв к действию. Не «и подпишись, и купи, и перешли».',
+      'Кнопка CTA — это кнопка, не картинка. Картинка-кнопка ломается в Gmail и не кликается.',
+      'Текст письма не меньше 60% от всего HTML. Если только картинки — упадёт в «веб-версию».',
+      'Картинки имеют alt-текст — иначе при отключённых картинках письмо пустое.',
+      'Шрифт ≥ 14 px, контраст текста достаточный (проверь color.bg/fg на белом).',
+      'Нет сокращений URL bit.ly / goo.gl — они часто в спам-фильтрах; используйте UTM.',
+      'Спам-слова («бесплатно», «срочно», «акция», «заработок», «гарантированно») сведены к минимуму.'
+    ]},
+  { name: '3. Техническое', desc: 'Что должен проверить разработчик',
+    items: [
+      'SPF, DKIM и DMARC настроены и проходят проверку (mail-tester.com / mxtoolbox).',
+      'Отправитель домен совпадает с тем, что указан в From (не @gmail в From для рассылки от бренда).',
+      'Reply-to адрес существует и читается (на него не должны писать спамеры автоматом).',
+      'List-Unsubscribe присутствует в заголовке — обязательно для Gmail.',
+      'HTML валидный (нет битых <table>, незакрытых <div>).',
+      'Размер письма < 102 КБ (Gmail обрезает дальше).',
+      'Есть текстовая (plain-text) версия письма, дублирующая HTML-смысл.',
+      'Все ссылки ведут на HTTPS, не на http://.'
+    ]},
+  { name: '4. Сегментация и база', desc: 'Кому уходит',
+    items: [
+      'Список сегментирован: разные группы получают разные письма, не один шаблон на всех.',
+      'Неактивные подписчики (90+ дней без открытий) вынесены в отдельную кампанию.',
+      'База проверена на hard-bounces перед отправкой.',
+      'Нет дубликатов email в списке (создают впечатление плохой базы).',
+      'Подписчики сами давали согласие на эту рассылку (double opt-in для новых).',
+      'Согласие на сегмент/тему конкретного письма есть, если требуется по закону.'
+    ]},
+  { name: '5. Аналитика и тесты', desc: 'Что будете измерять',
+    items: [
+      'UTM-метки проставлены на всех ссылках (utm_source, utm_medium, utm_campaign).',
+      'В письме не более 3–5 уникальных ссылок (иначе размывается клик).',
+      'Проведена отправка себе на 5 ящиков (Gmail, Outlook, Яндекс, Mail.ru, мобильный).',
+      'Письмо проверено в Litmus / Email on Acid / mail-tester.com (доступность и рендер).',
+      'Тестовая отправка маленькому сегменту (1–5%) прошла, метрики открытий норм (>15%).',
+      'Событие открытия и клика настроено в аналитике (Mailchimp / SendPulse / Unisender).',
+      'Ссылка «отписаться» ведёт на страницу отписки, не на 404.'
+    ]}
+];
+
+const $ = id => document.getElementById(id);
+
+function render(){
+  const root = $('groups'); root.innerHTML = '';
+  GROUPS.forEach((g, gi) => {
+    const box = document.createElement('div'); box.className = 'group';
+    const h = document.createElement('h3'); h.innerHTML = `${g.name}<span id="g${gi}" style="font-size:13px;color:var(--muted)">0 / ${g.items.length}</span>`;
+    box.appendChild(h);
+    const desc = document.createElement('p'); desc.className = 'gdesc'; desc.textContent = g.desc;
+    box.appendChild(desc);
+    g.items.forEach((txt, ii) => {
+      const id = `g${gi}_${ii}`;
+      const row = document.createElement('label'); row.className = 'item'; row.htmlFor = id;
+      const cb = document.createElement('input'); cb.type = 'checkbox'; cb.id = id;
+      cb.addEventListener('change', update);
+      const span = document.createElement('span'); span.className = 'itxt'; span.textContent = txt;
+      row.appendChild(cb); row.appendChild(span);
+      box.appendChild(row);
+    });
+    root.appendChild(box);
+  });
+  update();
+}
+
+function update(){
+  let done = 0, total = 0;
+  GROUPS.forEach((g, gi) => {
+    let gd = 0;
+    g.items.forEach((_, ii) => {
+      total++;
+      const c = document.getElementById(`g${gi}_${ii}`);
+      if (c && c.checked){ done++; gd++; c.parentElement.querySelector('.itxt').classList.add('done'); }
+      else if (c) c.parentElement.querySelector('.itxt').classList.remove('done');
+    });
+    const gh = document.getElementById(`g${gi}`);
+    if (gh) gh.textContent = `${gd} / ${g.items.length}`;
+  });
+  const pct = total ? (done / total * 100) : 0;
+  $('fill').style.width = pct + '%';
+  $('progress').textContent = `${done} / ${total}`;
+  const score = Math.round(done / 36 * 100);
+  const s = $('score');
+  s.textContent = score + ' / 100';
+  if (score < 30) s.style.color = 'var(--bad)';
+  else if (score < 60) s.style.color = 'var(--warn)';
+  else s.style.color = 'var(--accent)';
+}
+render();
+
+const SAVE_KEY = 'email_check_v1';
+try{
+  const saved = JSON.parse(localStorage.getItem(SAVE_KEY) || '{}');
+  for (const k in saved) { const el = document.getElementById(k); if (el && saved[k]) el.checked = true; }
+}catch(_){}
+document.addEventListener('change', e => {
+  if (e.target && e.target.type === 'checkbox' && /^g\d+_\d+$/.test(e.target.id)){
+    const all = {};
+    document.querySelectorAll('.item input[type=checkbox]').forEach(c => all[c.id] = c.checked);
+    try{ localStorage.setItem(SAVE_KEY, JSON.stringify(all)); }catch(_){}
+  }
+});
+$('reset').addEventListener('click', () => {
+  document.querySelectorAll('.item input[type=checkbox]').forEach(c => c.checked = false);
+  try{ localStorage.removeItem(SAVE_KEY); }catch(_){}
+  update();
+});
+update();
+
+(function(){
+  const sum = $('sum'), pay = $('pay'), btns = document.querySelectorAll('[data-sum]');
+  const base = 'https://yoomoney.ru/quickpay/confirm?receiver=41001314339971&quickpay-form=donate&paymentType=AC&label=email-check&sum=';
+  function u(){
+    let v = parseInt(sum.value, 10);
+    if (!Number.isFinite(v) || v < 10) v = 10; if (v > 15000) v = 15000;
+    sum.value = v; pay.href = base + v;
+  }
+  sum.addEventListener('input', u);
+  btns.forEach(b => b.addEventListener('click', () => { sum.value = b.dataset.sum; u(); }));
+  u();
+})();
+</script>
+</body>
+</html>

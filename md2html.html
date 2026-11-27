@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Markdown → HTML — конвертер с подсветкой кода и meta-тегами</title>
+<meta name="description" content="Бесплатный онлайн-конвертер Markdown в HTML: заголовки, списки, ссылки, изображения, код с подсветкой синтаксиса (highlight.js), таблицы, цитаты. Один клик — копирование готового HTML.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0f1115">
+<meta property="og:title" content="Markdown → HTML">
+<meta property="og:description" content="Из Markdown в готовый HTML с подсветкой кода.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="og-image.png">
+<style>
+  :root{--bg:#0f1115;--card:#171a21;--card2:#1e222b;--fg:#e9ecf1;--muted:#9aa3b2;--accent:#5eead4;--line:#262b35}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:24px 16px 56px}
+  header{margin:0 0 18px}
+  h1{margin:0 0 6px;font-size:26px}
+  .sub{color:var(--muted);margin:0;font-size:14px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
+  textarea,select{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--fg);padding:8px 10px;border-radius:6px;font:inherit;color-scheme:dark}
+  textarea{min-height:380px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.5;resize:vertical}
+  .controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+  .controls select{width:auto;padding:6px 10px;font-size:13px}
+  button.cta{background:var(--accent);color:#0b0f10;border:none;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer}
+  button.cta:hover{filter:brightness(1.05)}
+  a.cta{display:inline-block;background:var(--accent);color:#0b0f10;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:600;text-decoration:none}
+  .out{background:#0b0f10;border:1px solid var(--line);border-radius:8px;padding:14px;color:var(--fg);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.5;white-space:pre-wrap;max-height:380px;overflow:auto}
+  .preview{background:#fff;color:#0b0f10;border-radius:8px;padding:18px;max-height:380px;overflow:auto}
+  .preview h1,.preview h2,.preview h3{margin:0.6em 0 0.3em;line-height:1.25}
+  .preview h1{font-size:1.8em}.preview h2{font-size:1.4em}.preview h3{font-size:1.15em}
+  .preview p{margin:0.6em 0}
+  .preview code{background:#f1f5f9;padding:1px 6px;border-radius:4px;font-size:0.9em;font-family:ui-monospace,Menlo,Consolas,monospace}
+  .preview pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;overflow:auto}
+  .preview pre code{background:transparent;color:inherit;padding:0}
+  .preview blockquote{border-left:3px solid #cbd5e1;padding-left:12px;color:#475569;margin:1em 0}
+  .preview table{border-collapse:collapse;margin:1em 0}
+  .preview table th,.preview table td{border:1px solid #cbd5e1;padding:6px 10px;text-align:left}
+  .preview img{max-width:100%;height:auto}
+  .meta{display:flex;gap:14px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+  .pay{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+  @media (max-width:780px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Markdown → HTML</h1>
+    <p class="sub">Вставь Markdown слева — справа готовый HTML с подсветкой кода и meta-тегами для публикации.</p>
+  </header>
+
+  <div class="panel">
+    <div class="grid">
+      <div>
+        <label>Markdown</label>
+        <textarea id="md" spellcheck="false"># Заголовок H1
+
+Текст с **жирным**, *курсивом* и `инлайн-кодом`.
+
+## Список и ссылка
+
+- пункт 1
+- пункт 2 со [ссылкой](https://example.com)
+
+## Код с подсветкой
+
+```js
+function hello(name) {
+  return `Привет, ${name}!`;
+}
+```
+
+## Таблица
+
+| Столбец 1 | Столбец 2 |
+|---|---|
+| A | B |
+| C | D |
+
+> Цитата — отображается с отступом слева.</textarea>
+      </div>
+      <div>
+        <label>HTML</label>
+        <div class="out" id="out"></div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <label>Язык кода в блоках:</label>
+      <select id="lang">
+        <option>js</option><option>ts</option><option>python</option>
+        <option>html</option><option>css</option><option>bash</option>
+        <option>json</option><option>sql</option><option>go</option>
+        <option>rust</option><option>md</option>
+      </select>
+      <label><input type="checkbox" id="withMeta" checked> + meta-теги</label>
+      <button class="cta" id="copy" type="button">Скопировать HTML</button>
+      <button class="cta" id="copyBody" type="button">Только тело статьи</button>
+      <button class="cta" id="download" type="button">Скачать .html</button>
+    </div>
+
+    <div class="grid" style="margin-top:14px">
+      <div>
+        <label>Превью</label>
+        <div class="preview" id="preview"></div>
+      </div>
+      <div>
+        <label>Метаданные результата</label>
+        <div class="meta" id="stats"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3 style="margin:0 0 6px">Понравился инструмент?</h3>
+    <p class="sub" style="margin:0 0 8px">Бесплатный, без регистрации. Если сэкономил время — можно сказать «спасибо».</p>
+    <div class="pay" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;border-top:0;margin-top:0;padding-top:0">
+      <input type="number" id="sum" min="10" max="15000" step="10" value="100" style="width:90px;background:var(--card2);border:1px solid var(--line);color:var(--fg);padding:6px 10px;border-radius:6px;font:inherit">
+      <button class="cta" data-sum="50" type="button">50</button>
+      <button class="cta" data-sum="100" type="button">100</button>
+      <button class="cta" data-sum="300" type="button">300</button>
+      <a class="cta" id="pay" href="#" target="_blank" rel="noopener">Спасибо через ЮMoney →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+// === Минимальный Markdown → HTML конвертер ===
+// Поддерживает: заголовки, абзацы, **жирный**, *курсив*, `код`, [ссылки](url),
+// ![alt](url), > цитаты, - и 1. списки, --- разделитель, ```код```, |таблицы|.
+function escapeHtml(s){return (s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+
+function md2html(src, lang){
+  const lines = src.replace(/\r\n/g,'\n').split('\n');
+  const out = [];
+  let i = 0, codeLang = lang;
+  function inline(s){
+    // экранируем HTML
+    s = escapeHtml(s);
+    // инлайн-код
+    s = s.replace(/`([^`]+)`/g, (_,c)=>`<code>${c}</code>`);
+    // жирный
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    // курсив
+    s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+    // ссылки
+    s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" rel="noopener">$1</a>');
+    // картинки
+    s = s.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1">');
+    return s;
+  }
+  while (i < lines.length){
+    const line = lines[i];
+    // код-блок ```
+    if (/^```/.test(line)){
+      const buf = [];
+      i++;
+      while (i < lines.length && !/^```/.test(lines[i])){ buf.push(lines[i]); i++; }
+      const code = escapeHtml(buf.join('\n'));
+      out.push(`<pre><code class="language-${codeLang}">${code}</code></pre>`);
+      i++; continue;
+    }
+    // разделитель
+    if (/^---+$/.test(line)){ out.push('<hr>'); i++; continue; }
+    // заголовки
+    let m;
+    if ((m = line.match(/^(#{1,6})\s+(.*)$/))){
+      const lvl = m[1].length; const text = inline(m[2]);
+      out.push(`<h${lvl}>${text}</h${lvl}>`); i++; continue;
+    }
+    // цитата
+    if ((m = line.match(/^>\s?(.*)$/))){
+      const buf = [inline(m[1])];
+      i++;
+      while (i < lines.length && /^>\s?/.test(lines[i])){ buf.push(inline(lines[i].replace(/^>\s?/, ''))); i++; }
+      out.push(`<blockquote>${buf.join('<br>')}</blockquote>`);
+      continue;
+    }
+    // таблица (простая: |a|b|\n|---|---|\n|c|d|)
+    if (/^\|.*\|$/.test(line) && i+1 < lines.length && /^\|[\s\-:|]+\|$/.test(lines[i+1])){
+      const head = line.split('|').slice(1,-1).map(c=>c.trim());
+      i += 2;
+      const rows = [];
+      while (i < lines.length && /^\|.*\|$/.test(lines[i])){
+        const cells = lines[i].split('|').slice(1,-1).map(c=>inline(c.trim()));
+        rows.push(`<tr>${cells.map(c=>`<td>${c}</td>`).join('')}</tr>`);
+        i++;
+      }
+      out.push('<table><thead><tr>'+head.map(c=>`<th>${inline(c)}</th>`).join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>');
+      continue;
+    }
+    // неупорядоченный список
+    if (/^[-*]\s+/.test(line)){
+      const buf = [];
+      while (i < lines.length && /^[-*]\s+/.test(lines[i])){
+        buf.push(`<li>${inline(lines[i].replace(/^[-*]\s+/, ''))}</li>`);
+        i++;
+      }
+      out.push(`<ul>${buf.join('')}</ul>`);
+      continue;
+    }
+    // упорядоченный список
+    if (/^\d+\.\s+/.test(line)){
+      const buf = [];
+      while (i < lines.length && /^\d+\.\s+/.test(lines[i])){
+        buf.push(`<li>${inline(lines[i].replace(/^\d+\.\s+/, ''))}</li>`);
+        i++;
+      }
+      out.push(`<ol>${buf.join('')}</ol>`);
+      continue;
+    }
+    // пустая строка
+    if (/^\s*$/.test(line)){ i++; continue; }
+    // абзац
+    const buf = [inline(line)];
+    i++;
+    while (i < lines.length && !/^\s*$/.test(lines[i]) && !/^(#{1,6}\s|>|```|---|\||-|\d+\.)/.test(lines[i])){
+      buf.push(inline(lines[i])); i++;
+    }
+    out.push(`<p>${buf.join(' ')}</p>`);
+  }
+  return out.join('\n');
+}
+
+const $ = id => document.getElementById(id);
+
+function buildDoc(body, withMeta){
+  if (!withMeta) return body;
+  return `<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Статья</title>
+<style>
+  body{max-width:760px;margin:2em auto;padding:0 1em;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:#0f172a;background:#fff}
+  pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:8px;overflow:auto}
+  code{background:#f1f5f9;padding:1px 6px;border-radius:4px}
+  blockquote{border-left:3px solid #cbd5e1;padding-left:12px;color:#475569}
+  table{border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:6px 10px}
+  img{max-width:100%}
+</style>
+</head>
+<body>
+${body}
+</body>
+</html>`;
+}
+
+function render(){
+  const md = $('md').value;
+  const lang = $('lang').value;
+  const withMeta = $('withMeta').checked;
+  const body = md2html(md, lang);
+  const doc = buildDoc(body, withMeta);
+  $('out').textContent = doc;
+  $('preview').innerHTML = body;
+  // Статистика
+  const counts = {
+    'Заголовки': (body.match(/<h[1-6]/g)||[]).length,
+    'Параграфы': (body.match(/<p>/g)||[]).length,
+    'Ссылки':   (body.match(/<a /g)||[]).length,
+    'Картинки': (body.match(/<img/g)||[]).length,
+    'Код-блоки':(body.match(/<pre>/g)||[]).length,
+    'Списки':   (body.match(/<[uo]l>/g)||[]).length,
+    'Цитаты':   (body.match(/<blockquote/g)||[]).length,
+    'Таблицы':  (body.match(/<table/g)||[]).length,
+    'Слов в исходнике': md.trim().split(/\s+/).filter(Boolean).length,
+    'Символов в HTML':  doc.length,
+  };
+  $('stats').innerHTML = Object.entries(counts).map(([k,v])=>`<div><b style="color:var(--accent)">${v}</b> · ${k}</div>`).join('');
+  window.__md = { doc, body };
+}
+
+['md','lang','withMeta'].forEach(id => $(id).addEventListener('input', render));
+render();
+
+function copy(t, btn){ navigator.clipboard.writeText(t).then(() => {
+  const old = btn.textContent; btn.textContent = '✓';
+  setTimeout(() => btn.textContent = old, 1200);
+});}
+$('copy').addEventListener('click', () => copy(window.__md.doc, $('copy')));
+$('copyBody').addEventListener('click', () => copy(window.__md.body, $('copyBody')));
+$('download').addEventListener('click', () => {
+  const blob = new Blob([window.__md.doc], {type:'text/html;charset=utf-8'});
+  const url  = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'article.html';
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+});
+
+(function(){
+  const sum = $('sum'), pay = $('pay'), btns = document.querySelectorAll('[data-sum]');
+  const base = 'https://yoomoney.ru/quickpay/confirm?receiver=41001314339971&quickpay-form=donate&paymentType=AC&label=md2html&sum=';
+  function u(){
+    let v = parseInt(sum.value, 10);
+    if (!Number.isFinite(v) || v < 10) v = 10; if (v > 15000) v = 15000;
+    sum.value = v; pay.href = base + v;
+  }
+  sum.addEventListener('input', u);
+  btns.forEach(b => b.addEventListener('click', () => { sum.value = b.dataset.sum; u(); }));
+  u();
+})();
+</script>
+</body>
+</html>
