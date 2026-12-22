@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Игры ВКонтакте — каталог Digital World</title>
+<meta name="description" content="11 бесплатных мини-игр ВКонтакте от Digital World: пасьянсы, защита башен, уютный остров, дурак онлайн, тетрис и другие. Без всплывающей рекламы, играть во ВКонтакте.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0f1115">
+<meta property="og:title" content="11 бесплатных игр ВКонтакте от Digital World">
+<meta property="og:description" content="Пасьянсы, защита башен, уютный остров, дурак, тетрис, морской бой, головоломки — всё в VK Mini Apps. Без рекламы.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="11 игр ВКонтакте от Digital World">
+<meta name="twitter:image" content="og-image.png">
+<style>
+  :root{--bg:#0f1115;--card:#171a21;--card2:#1e222b;--fg:#e9ecf1;--muted:#9aa3b2;--accent:#5eead4;--line:#262b35}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:24px 16px 56px}
+  header{margin:0 0 18px;text-align:center}
+  h1{margin:0 0 6px;font-size:30px}
+  .sub{color:var(--muted);margin:0;font-size:15px;max-width:680px;margin-left:auto;margin-right:auto}
+  .filter{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+  .filter button{background:var(--card);border:1px solid var(--line);color:var(--fg);padding:6px 14px;border-radius:999px;font-size:13px;cursor:pointer}
+  .filter button.on{background:var(--accent);color:#0b0f10;border-color:var(--accent);font-weight:600}
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin:18px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--fg);transition:border-color .15s,transform .15s}
+  .card:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .icon{font-size:34px;line-height:1}
+  .name{font-weight:600;margin:0;font-size:17px}
+  .genre{font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:.5px}
+  .desc{margin:0;color:var(--muted);font-size:13px;flex:1}
+  .go{display:inline-block;background:var(--accent);color:#0b0f10;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:600;text-decoration:none;margin-top:6px;align-self:flex-start}
+  .how{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:24px}
+  .how h2{margin:0 0 10px;font-size:20px}
+  .how ol{margin:0;padding-left:20px;color:var(--muted)}
+  .how li{margin:6px 0}
+  .pay{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);text-align:center}
+  .pay .q{font-size:13px;color:var(--muted);margin:0 0 10px}
+  .cta{display:inline-block;background:var(--accent);color:#0b0f10;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:600;text-decoration:none;margin-top:6px}
+  button.cta{cursor:pointer;border:none}
+  footer{color:var(--muted);font-size:12px;text-align:center;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Игры ВКонтакте</h1>
+    <p class="sub">11 бесплатных мини-игр Digital World в VK Mini Apps. Без всплывающей рекламы. Играй прямо ВКонтакте — на телефоне или в браузере.</p>
+  </header>
+
+  <div class="filter" id="filter">
+    <button class="on" data-f="all" type="button">Все</button>
+    <button data-f="card" type="button">Карточные</button>
+    <button data-f="puzzle" type="button">Головоломки</button>
+    <button data-f="tower" type="button">Tower Defense</button>
+    <button data-f="casual" type="button">Казуальные</button>
+    <button data-f="tycoon" type="button">Тайкун</button>
+    <button data-f="strategy" type="button">Стратегии</button>
+    <button data-f="arcade" type="button">Аркады</button>
+  </div>
+
+  <main class="grid" id="grid"></main>
+
+  <section class="how">
+    <h2>Как играть</h2>
+    <ol>
+      <li>Открой любую игру по кнопке «Играть в VK» — она откроется прямо в приложении ВКонтакте.</li>
+      <li>Если ты на телефоне — игра запустится в мобильном приложении VK, никаких установок.</li>
+      <li>Все игры бесплатны. В некоторых можно смотреть рекламу за бонусы (по желанию).</li>
+      <li>Сохрани ссылку на понравившуюся игру — можно вернуться через закладки.</li>
+    </ol>
+  </section>
+
+  <section class="how" style="margin-top:14px">
+    <h2>Для разработчиков</h2>
+    <ol>
+      <li>Все игры написаны на HTML5 + VK Mini Apps SDK. Можно разобрать и сделать свою.</li>
+      <li>Хочешь такую же игру в ВК — напиши <a style="color:var(--accent)" href="https://vk.com/digitalworld_vk">в сообщество</a>, обсудим.</li>
+      <li>Хочешь поддержать разработку — кнопка «Спасибо» ниже.</li>
+    </ol>
+  </section>
+
+  <div class="pay">
+    <p class="q">Если игры сэкономили время или подняли настроение — можно сказать «спасибо». Это бесплатный каталог.</p>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center">
+      <input type="number" id="sum" min="10" max="15000" step="10" value="100" style="width:90px;background:var(--card2);border:1px solid var(--line);color:var(--fg);padding:6px 10px;border-radius:6px;font:inherit">
+      <button class="cta" data-sum="50" type="button">50</button>
+      <button class="cta" data-sum="100" type="button">100</button>
+      <button class="cta" data-sum="300" type="button">300</button>
+      <a class="cta" id="pay" href="#" target="_blank" rel="noopener">Спасибо через ЮMoney →</a>
+    </div>
+  </div>
+
+  <footer>
+    <a href="index.html" style="color:var(--accent)">← Мини-инструменты</a>
+    ·
+    <a href="https://digitalworld-games.ru/" style="color:var(--accent)" target="_blank" rel="noopener">Все продукты на digitalworld-games.ru</a>
+  </footer>
+</div>
+
+<script>
+const GAMES = [
+  { id:'app54882606', name:'Пасьянсы',                slug:'pasyansy',          icon:'🃏', genre:'card',     desc:'Коллекция пасьянсов — Косынка, Паук, Пирамида, Клондайк, Монтана. Без всплывающей рекламы, статистика, разные расклады.' },
+  { id:'app54825079', name:'Защита башен',            slug:'zashchita-bashen',  icon:'🏰', genre:'tower',    desc:'Пиксельная tower defense: 5 башен × 3 уровня, 8 видов врагов, 60 уровней в 6 мирах, до 30 волн. Без всплывающей рекламы.' },
+  { id:'app54844889', name:'Уютный остров',           slug:'uyutnyy-ostrov',    icon:'🌿', genre:'casual',   desc:'Спокойная игра-огород: сажайте, поливайте, собирайте урожай. Котик приносит подарки. Без таймеров и проигрышей.' },
+  { id:'app54829297', name:'Дурак онлайн',            slug:'durak-onlayn',      icon:'🂡', genre:'card',     desc:'Классический подкидной дурак с друзьями по коду комнаты. Играйте вчетвером с любого устройства.' },
+  { id:'app54822169', name:'Тетрис',                  slug:'tetris',            icon:'🧱', genre:'puzzle',   desc:'Классический тетрис онлайн: 7 фигур, ускорение по уровням, таблица рекордов.' },
+  { id:'app54823388', name:'Сортировка шариков',      slug:'sortirovka-sharikov',icon:'🔵', genre:'puzzle',   desc:'Рассортируй шарики по цвету за минимум ходов. Десятки уровней сложности.' },
+  { id:'app54828670', name:'Морской бой онлайн',      slug:'morskoy-boy-onlayn',icon:'🚢', genre:'strategy', desc:'Классический морской бой с другом. Поле 10×10, корабли, очередь ходов.' },
+  { id:'app54822212', name:'Падающие шарики',         slug:'padayushchie-shariki',icon:'🟣', genre:'arcade', desc:'Лопай шарики, собирай комбо. Аркада на реакцию и меткость.' },
+  { id:'app54879277', name:'Лесная гостиница',        slug:'lesnaya-gostinica',  icon:'🏡', genre:'tycoon',   desc:'Управляй уютной лесной гостиницей: встречай гостей, улучшай номера, готовь блюда.' },
+  { id:'app54823452', name:'Прыжок кометы',           slug:'pryzhok-komety',     icon:'☄️', genre:'arcade',   desc:'Прыгай и уворачивайся от метеоров. Бесконечный раннер с нарастающей сложностью.' },
+  { id:'app54879133', name:'Почта на опушке',         slug:'pochta-na-opushke',  icon:'📬', genre:'tycoon',   desc:'Доставь письма лесным жителям: собирай маршруты, открывай новых клиентов.' }
+];
+
+const GENRE_NAMES = { card:'карточные', puzzle:'головоломки', tower:'tower defense', casual:'казуальные', tycoon:'тайкун', strategy:'стратегии', arcade:'аркады' };
+
+const $ = id => document.getElementById(id);
+
+function card(g){
+  return `<a class="card" data-genre="${g.genre}" href="https://vk.com/app${g.id}" target="_blank" rel="noopener">
+    <div class="icon">${g.icon}</div>
+    <p class="name">${g.name}</p>
+    <p class="genre">${GENRE_NAMES[g.genre]}</p>
+    <p class="desc">${g.desc}</p>
+    <span class="go">Играть в VK →</span>
+  </a>`;
+}
+
+function render(filter){
+  const list = filter && filter !== 'all' ? GAMES.filter(g => g.genre === filter) : GAMES;
+  $('grid').innerHTML = list.map(card).join('');
+}
+
+document.querySelectorAll('#filter button').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#filter button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    render(b.dataset.f);
+  });
+});
+
+render();
+
+// ЮMoney
+(function(){
+  const sum = $('sum'), pay = $('pay'), btns = document.querySelectorAll('[data-sum]');
+  const base = 'https://yoomoney.ru/quickpay/confirm?receiver=41001314339971&quickpay-form=donate&paymentType=AC&label=vk-games&sum=';
+  function u(){
+    let v = parseInt(sum.value, 10);
+    if (!Number.isFinite(v) || v < 10) v = 10; if (v > 15000) v = 15000;
+    sum.value = v; pay.href = base + v;
+  }
+  sum.addEventListener('input', u);
+  btns.forEach(b => b.addEventListener('click', () => { sum.value = b.dataset.sum; u(); }));
+  u();
+})();
+</script>
+</body>
+</html>
